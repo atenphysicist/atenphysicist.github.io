@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Demo consulta dental</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230b7a83'/%3E%3Cpath d='M13 9.500c-4 .4-5 4.500-4 8.500.7 2.600 1.500 4 2 7 .4 3 1.200 6 3 6 2.500 0 2-7 6-7s3.500 7 6 7c1.800 0 2.600-3 3-6 .5-3 1.300-4.400 2-7 1-4 0-8.100-4-8.500-3-.3-4.500 1.500-7 1.500s-4-1.800-7-1.500z' fill='white'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Demo web interactiva de un programa para consulta dental: odontograma en 3D y en 2D, plan de tratamiento, atenciones, agenda y archivos, con datos ficticios. Se marcan hallazgos en cada diente, se compara antes y después y se cambia el aspecto. Aspecto claro, en tonos agua.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demostración de un programa para consultas dentales, con odontograma 3D para adultos y niños. Datos ficticios.">
+<meta property="og:title" content="Demo consulta dental">
+<meta property="og:description" content="Odontograma 3D para adultos y niños, plan de tratamiento y ficha. Datos ficticios.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Lateral clara, contenido amplio, odontograma protagonista. Rojo y azul quedan solo para lo clínico. */
+:root{--ac:#0b7a83;--ac2:#d9f1f1;--fondo:#f3f9f9;--sup:#fff;--tenue:#eaf4f4;--linea:#d5e5e6;--ctl:#74898c;--tinta:#143236;--suave:#4b6569;
+--rojo:#b42318;--rojof:#fdeceb;--azul:#1d4ed8;--sol:#fff0c2;--solt:#6b4a00;--esc1:#fbfefe;--esc2:#cfe7e8;--esp:16px;--mov:240ms;color-scheme:light;
+--f:"Figtree","Segoe UI",system-ui,sans-serif}
+[data-acento=lavanda]{--ac:#6a4bb5;--ac2:#ebe4fb;--fondo:#f8f6fd;--tenue:#f0ecfa;--linea:#e0d9f0;--esc2:#ddd3f3}
+[data-acento=menta]{--ac:#1b7a4b;--ac2:#d8f3e3;--fondo:#f4faf6;--tenue:#e9f5ee;--linea:#d3e6da;--esc2:#cde9d8}
+[data-acento=frambuesa]{--ac:#a8326b;--ac2:#fbe1ec;--fondo:#fdf6f9;--tenue:#f9ebf1;--linea:#eed8e2;--esc2:#f3d3e0}
+[data-tema=noche]{--fondo:#0f1f22;--sup:#172b2f;--tenue:#1f373b;--linea:#2d494e;--ctl:#7f9a9e;--tinta:#ecf6f6;--suave:#a9c1c4;--ac:#5ccbd2;--ac2:#1f4a4f;--rojo:#ff9a8f;--rojof:#46221f;--azul:#8fb2ff;--sol:#4a3b10;--solt:#ffe6a3;--esc1:#2b474c;--esc2:#14272a;color-scheme:dark}
+[data-densidad=compacta]{--esp:10px}[data-mov=no]{--mov:0ms}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.5 var(--f)}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;font-weight:750;letter-spacing:-.02em;text-wrap:balance}h2{font-size:20px;font-weight:700;letter-spacing:-.01em}h3{font-size:17px;font-weight:650}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}.s{color:var(--suave);font-size:15.5px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--linea);background:var(--sup);font-weight:600;transition:background var(--mov),transform var(--mov)}
+.b:hover{background:var(--tenue)}.b:active{transform:scale(.97)}.b.p{background:var(--ac);border-color:var(--ac);color:#fff}[data-tema=noche] .b.p{color:#0b1c1e}.b.p:hover{filter:brightness(.93)}.b:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:var(--tenue);border-radius:13px;padding:4px;gap:2px;flex-wrap:wrap}.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;color:var(--suave)}.seg [aria-pressed=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 4px #0b30341f}
+.t{background:var(--sup);border:1px solid var(--linea);border-radius:18px;padding:calc(var(--esp) + 4px)}
+.pill{display:inline-block;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:650;background:var(--ac2);color:var(--tinta);white-space:nowrap}.pill.sol{background:var(--sol);color:var(--solt)}
+.fila{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.entre{justify-content:space-between}.pila{display:grid;gap:var(--esp);min-width:0}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100%}
+main{padding:26px clamp(16px,3vw,38px) 60px;min-width:0}main>section{display:none;max-width:1320px;margin:auto}main>section.ve{display:grid;gap:20px;animation:en var(--mov) ease-out}
+@keyframes en{from{opacity:.3;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+aside{background:var(--sup);border-right:1px solid var(--linea);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.marca{display:flex;gap:11px;align-items:center;padding:0 8px;min-width:0}.marca svg{width:38px;height:38px;flex:none}.marca b{display:block;font-size:18px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}.marca span{font-size:14px;color:var(--suave)}
+nav{display:grid;gap:4px}nav a,.pie button{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 13px;border-radius:12px;color:var(--suave);font-weight:600;text-decoration:none;border:0;background:none;width:100%;text-align:left}
+nav a:hover,.pie button:hover{background:var(--tenue)}nav a[aria-current]{background:var(--ac2);color:var(--tinta)}nav a[aria-current] svg{color:var(--ac)}.pie{margin-top:auto;display:grid;gap:10px}.pie .pill{justify-self:start;margin-left:8px}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linea);padding:12px 16px;gap:10px}.pie{margin:0;position:absolute;right:12px;top:10px}.pie .pill{display:none}.pie button span{display:none}.pie button{width:46px}
+nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--sup);border-top:1px solid var(--linea);grid-auto-flow:column;grid-auto-columns:1fr;padding:5px 4px}nav a{flex-direction:column;gap:1px;font-size:12.5px;padding:5px 0;justify-content:center;min-height:52px}main{padding-bottom:100px}h1{font-size:26px}}
+</style>
+<aside>
+<div class="marca"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--ac)"/><path d="M13 9.500c-4 .4-5 4.500-4 8.500.7 2.600 1.500 4 2 7 .4 3 1.200 6 3 6 2.500 0 2-7 6-7s3.500 7 6 7c1.800 0 2.600-3 3-6 .5-3 1.300-4.400 2-7 1-4 0-8.100-4-8.500-3-.3-4.500 1.500-7 1.500s-4-1.800-7-1.500z" fill="var(--sup)"/></svg><div><b data-consulta>Consulta DEMO</b><span>Odontología</span></div></div>
+<nav aria-label="Principal">
+<a href="#inicio"><svg class="i" viewBox="0 0 24 24"><path d="M4 10.500 12 4l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>Inicio</a>
+<a href="#adultos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.700"/><path d="M4.500 20.500c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/></svg>Adultos</a>
+<a href="#ninos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9 10v.1M15 10v.1M8.500 14c1 1.600 2.200 2.300 3.500 2.300s2.500-.7 3.500-2.300M12 3.500c-1.500 1-1.200 2.700.3 2.800"/></svg>Niños</a>
+<a href="#ficha"><svg class="i" viewBox="0 0 24 24"><path d="M8 4C5 4 4.500 7 5 10c.4 2 1 3 1.300 5 .3 2.500.7 5 1.900 5 1.800 0 1.300-5 3.800-5s2 5 3.800 5c1.200 0 1.600-2.500 1.900-5 .3-2 .9-3 1.300-5 .5-3 0-6-3-6-1.700 0-2.500 1-4 1s-2.300-1-4-1z"/></svg>Ficha</a>
+</nav>
+<div class="pie"><button id="abrirP" aria-label="Personalizar"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h8M17 7h2M5 17h2M11 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Personalizar</span></button><span class="pill sol">Datos ficticios</span></div>
+</aside>
+<main>
+
+<style>
+.hola{background:var(--ac2);border-radius:24px;padding:28px clamp(18px,3vw,34px);display:grid;gap:18px}
+.busca{display:flex;align-items:center;gap:10px;background:var(--sup);border:1px solid var(--ctl);border-radius:14px;padding:0 15px;max-width:560px}.busca input{border:0;background:none;min-height:52px;width:100%;outline:0}.busca:focus-within{outline:3px solid var(--ac)}
+.dos{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:1020px){.dos{grid-template-columns:minmax(0,1fr)}}
+.lista{list-style:none;margin:10px 0 0;padding:0}.lista>li{border-top:1px solid var(--linea)}.lista button.f{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:var(--esp) 6px;border-radius:10px}.lista button.f:hover{background:var(--tenue)}.lista .g{flex:1;min-width:0}.lista .g b{display:block;font-weight:650}
+.hora{font-variant-numeric:tabular-nums;font-weight:700;width:52px}.av{width:42px;height:42px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+</style>
+<section id="v-inicio">
+<div class="hola"><div><h1>Buenos días. ¿Con quién empezamos?</h1><p class="s" id="hoy"></p></div>
+<label class="busca"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="q" placeholder="Buscar paciente por nombre" aria-label="Buscar paciente por nombre" autocomplete="off"></label><ul class="lista" id="res" aria-live="polite" style="margin:-8px 0 0;max-width:560px"></ul></div>
+<div class="caso"><div><h2>Esta es una demostración</h2><p>Pruebe lo que quiera: los pacientes son ficticios y nada queda guardado.</p></div><button class="b p" data-i="0" data-v="frente">Ver el odontograma 3D</button></div>
+<div class="dos"><div class="t"><h2>Citas de hoy</h2><ul class="lista" id="citas"></ul></div><div class="t"><h2>Por hacer</h2><ul class="lista" id="hacer"></ul></div></div>
+</section>
+<style>.caso{background:var(--ac2);border-radius:20px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.caso div{flex:1 1 320px;max-width:70ch}.gu{columns:2 420px;column-gap:20px}.gu>.t{break-inside:avoid;margin-bottom:20px}.gu dl{margin:8px 0 0}.gu dl>div{border-top:1px solid var(--linea);padding:var(--esp) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 16px}.gu dt{font-weight:650}.gu dd{margin:0;color:var(--suave);font-size:16px}@media(max-width:520px){.gu dl>div{grid-template-columns:1fr}}</style>
+<section id="v-adultos"></section><section id="v-ninos"></section>
+
+<style>
+.alerta{background:var(--rojof);color:var(--rojo);border-radius:12px;padding:9px 14px;font-weight:600;display:flex;gap:9px;align-items:center}
+.odo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}@media(max-width:1120px){.odo{grid-template-columns:minmax(0,1fr)}}
+#esc{position:relative;height:clamp(400px,62vh,620px);border-radius:22px;overflow:hidden;border:1px solid var(--linea);background:radial-gradient(circle at 50% 38%,var(--esc1),var(--esc2))}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#esc canvas:active{cursor:grabbing}
+.n{position:absolute;left:0;top:0;font-size:12.5px;font-weight:700;color:#143236;background:#ffffffd9;border-radius:7px;padding:0 5px;line-height:19px;pointer-events:none;will-change:transform}.n.sel{background:var(--ac);color:#fff;z-index:2}[data-tema=noche] .n.sel{color:#0b1c1e}
+.lado{position:absolute;top:14px;font-size:13px;font-weight:700;color:var(--suave);pointer-events:none}#tip{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--sup);border-radius:10px;padding:5px 13px;font-size:14.5px;font-weight:600;pointer-events:none;box-shadow:0 2px 10px #0b303426;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ctl .b{padding:0 13px}.b[aria-pressed=true]{background:var(--ac2);border-color:var(--ac)}
+.caras{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.caras button{min-height:54px;border-radius:12px;border:1px solid var(--linea);background:var(--sup);font-weight:750;line-height:1.1}.caras small{display:block;font-weight:500;font-size:11.5px;color:var(--suave)}.caras [aria-pressed=true]{background:var(--ac2);border-color:var(--ac)}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tipos button{min-height:46px;border:1px solid var(--linea);border-radius:12px;background:var(--sup);font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;padding:4px 10px;text-align:left;line-height:1.15}.tipos button:hover{background:var(--tenue)}.tipos button:disabled{opacity:.4;cursor:not-allowed}
+.ic{width:20px;height:20px;flex:none}
+.hz{display:flex;gap:9px;align-items:center;padding:8px 0;border-top:1px solid var(--linea)}.hz{flex-wrap:wrap}.hz>span{flex:1 1 150px}.hz .mini{margin-left:auto}.mini{border:0;background:none;color:var(--ac);font-weight:650;min-height:40px;padding:0 8px;border-radius:8px}.mini:hover{background:var(--tenue)}
+#o2{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}#o2 svg{width:100%;display:block}#o2 h3{font-size:13px;color:var(--suave);margin-bottom:2px}@media(max-width:700px){#o2{grid-template-columns:1fr}}
+#o2 .c{fill:var(--sup);stroke:var(--ctl);stroke-width:1.1;cursor:pointer;transition:fill var(--mov)}#o2 .c:hover{fill:var(--ac2)}#o2 .r{fill:var(--tenue);stroke:var(--ctl);stroke-width:1.1;cursor:pointer}#o2 .d.sel .c,#o2 .d.sel .r{stroke:var(--ac);stroke-width:2}#o2 text{font:650 12px var(--f);fill:var(--tinta);text-anchor:middle}
+.leyenda{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14.5px}.leyenda span{display:inline-flex;gap:6px;align-items:center}
+.det{background:var(--tenue);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;gap:5px}.det p{font-size:14px;font-weight:650}.det div{display:flex;flex-wrap:wrap;gap:6px}.det button{flex:1;min-height:44px;padding:4px 8px;border:1px solid var(--linea);border-radius:10px;background:var(--sup);font-weight:600;font-size:14.5px;line-height:1.15}.det small{display:block;font-weight:500;font-size:12px;color:var(--suave)}.det [aria-pressed=true]{background:var(--ac2);border-color:var(--ac)}
+.nota{background:var(--sol);color:var(--solt);border-radius:12px;padding:10px 13px;font-weight:600;font-size:15.5px}
+.drop{border:2px dashed var(--ctl);border-radius:18px;padding:30px;text-align:center;display:grid;gap:8px;justify-items:center;cursor:pointer}.drop:hover,.drop.on{background:var(--ac2)}.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.arch figure{margin:0;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--sup)}.arch img,.arch .doc{width:100%;height:120px;object-fit:cover;display:grid;place-items:center;background:var(--tenue);font-weight:700}.arch figcaption{padding:8px 11px;font-size:14px;overflow-wrap:anywhere}
+</style>
+<section id="v-ficha">
+<div class="fila entre"><div><h1 id="fn"></h1><p class="s" id="fd"></p></div><button class="b" id="deshacer" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 6 5 10l4 4M5 10h9a5 5 0 0 1 0 10h-3"/></svg>Deshacer</button></div>
+<div id="fa"></div>
+<div class="seg" style="justify-self:start" id="tabs" role="group" aria-label="Secciones de la ficha"></div>
+<div id="p-odo" class="pila">
+<div class="fila entre"><div class="seg" id="modo" role="group" aria-label="Tipo de odontograma"><button data-m="3">3D</button><button data-m="2">2D</button></div><div class="seg" id="mom" role="group" aria-label="Momento"><button data-t="ini">Primera visita</button><button data-t="hoy">Hoy</button><button data-t="fin">Plan terminado</button></div></div>
+<div class="odo"><div class="pila">
+<div id="caja3" class="pila"><div id="esc"><span class="lado" style="left:16px" id="li">Derecha del paciente</span><span class="lado" style="right:16px" id="ld">Izquierda</span><div id="nums"></div><div id="tip">Preparando el modelo…</div></div>
+<div class="ctl"><div class="seg" id="vistas" role="group" aria-label="Vista"><button data-v="frente">Frente</button><button data-v="sup">Superior</button><button data-v="inf">Inferior</button><button data-v="der">Derecha</button><button data-v="izq">Izquierda</button></div><button class="b" id="raices" aria-pressed="false">Ver raíces</button><button class="b" id="boca" aria-pressed="true">Boca abierta</button><button class="b" id="cerca" disabled>Acercar pieza</button></div></div>
+<div id="caja2" class="t" hidden><div id="o2"></div></div>
+<div class="leyenda" id="ley"></div><p class="s" id="notaN" hidden>Con «Ver raíces» se ven los dientes definitivos que vienen debajo de los de leche.</p></div>
+<div class="t pila" id="panel"></div></div></div>
+<div id="p-plan" class="pila" hidden></div><div id="p-ate" class="pila" hidden></div>
+<div id="p-arch" class="pila" hidden><label class="drop" id="drop"><svg class="i" style="width:34px;height:34px" viewBox="0 0 24 24"><path d="M12 16V5M7.500 9.500 12 5l4.500 4.500M5 15v4h14v-4"/></svg><b>Arrastre radiografías, fotos o documentos</b><span class="s">También puede hacer clic para elegirlos. Esta demo solo los muestra: no los sube ni los guarda.</span><input type="file" id="arch" multiple accept="image/png,image/jpeg,application/pdf" style="position:absolute;opacity:0;width:1px;height:1px"></label><div class="arch" id="archs"></div></div>
+</section>
+
+<style>.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}.cols ul{margin:8px 0 0;padding-left:20px}.cols li{margin:5px 0}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.ops button{min-height:44px;border-radius:99px;border:1px solid var(--ctl);background:var(--sup);padding:0 16px;font-weight:600}.ops [aria-pressed=true]{background:var(--ac2);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}textarea,.txt{width:100%;border:1px solid var(--ctl);border-radius:12px;background:var(--sup);padding:11px 13px}textarea{min-height:92px;resize:vertical;display:block;margin-top:8px}
+#per{position:fixed;inset:0 0 0 auto;width:min(370px,100%);background:var(--sup);border-left:1px solid var(--linea);z-index:40;padding:24px;display:grid;gap:22px;align-content:start;overflow:auto;box-shadow:-12px 0 40px #0b303426;animation:pe var(--mov) ease-out}#per[hidden]{display:none}@keyframes pe{from{transform:translateX(60px);opacity:.2}}.col{display:flex;gap:10px;margin-top:8px}.col button{width:46px;height:46px;border-radius:50%;border:3px solid var(--sup);outline:2px solid var(--linea)}.col [aria-pressed=true]{outline:3px solid var(--tinta)}
+#av{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--tinta);color:var(--fondo);padding:11px 18px;border-radius:12px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity var(--mov);max-width:90vw}#av.on{opacity:1}</style>
+
+</main></div>
+<div id="per" role="dialog" aria-label="Personalizar" hidden><div class="fila entre"><h2>Personalizar</h2><button class="b" id="cerrarP">Cerrar</button></div>
+<label><h3>Nombre de la consulta</h3><input class="txt" id="nomc" maxlength="40" style="margin-top:8px"></label>
+<div><h3>Color</h3><div class="col" data-k="acento"><button data-o="agua" aria-label="Agua" style="background:#0b7a83"></button><button data-o="lavanda" aria-label="Lavanda" style="background:#6a4bb5"></button><button data-o="menta" aria-label="Menta" style="background:#1b7a4b"></button><button data-o="frambuesa" aria-label="Frambuesa" style="background:#a8326b"></button></div></div>
+<div><h3>Fondo</h3><div class="seg" data-k="tema" style="margin-top:8px"><button data-o="claro">Claro</button><button data-o="noche">Noche</button></div></div>
+<div><h3>Espacio entre elementos</h3><div class="seg" data-k="densidad" style="margin-top:8px"><button data-o="comoda">Cómodo</button><button data-o="compacta">Compacto</button></div></div>
+<div><h3>Animaciones</h3><div class="seg" data-k="mov" style="margin-top:8px"><button data-o="si">Activadas</button><button data-o="no">Desactivadas</button></div></div></div>
+<div id="av" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ---------- Reglas dentales (SRS, sección 3) ---------- */
+const CU=["","superior derecho","superior izquierdo","inferior izquierdo","inferior derecho"],DI=["","Incisivo central","Incisivo lateral","Canino","Primer premolar","Segundo premolar","Primer molar","Segundo molar","Tercer molar"];
+const q=p=>((p/10|0)-1)%4+1,d=p=>p%10,leche=p=>p>50,arriba=p=>q(p)<3,suc=p=>p-40,posterior=p=>d(p)>3,molar=p=>d(p)>(leche(p)?3:5);
+const nombre=p=>(leche(p)?(d(p)>3?["Primer","Segundo"][d(p)-4]+" molar":DI[d(p)])+" temporal":DI[d(p)])+" "+CU[q(p)];
+const CARAS=["O","M","D","V","L"];
+const rotC=(p,c)=>c==="O"?(posterior(p)?["O","Oclusal"]:["I","Incisal"]):c==="L"?(arriba(p)?["P","Palatina"]:["L","Lingual"]):c==="M"?["M","Mesial"]:c==="D"?["D","Distal"]:["V","Vestibular"];
+const txC=(p,cs)=>["M","O","D","V","L"].filter(c=>cs.includes(c)).map(c=>rotC(p,c)[0]).join("");
+/* so: "A" solo adultos, "N" solo niños. tmp: solo dientes de leche. def: solo definitivos */
+const T={caries:{n:"Caries",cara:1},fractura:{n:"Fractura",cara:1},desgaste:{n:"Desgaste",cara:1,so:"A"},him:{n:"Hipomineralización",cara:1,so:"N",def:1},retenida:{n:"Diente de leche retenido",tmp:1,so:"N"},periapical:{n:"Lesión periapical"},extraccion:{n:"Extracción indicada"},restauracion:{n:"Restauración",cara:1},sellante:{n:"Sellante",cara:1},corona:{n:"Corona"},endodoncia:{n:"Tratamiento de conducto"},ausente:{n:"Pieza ausente"},mantenedor:{n:"Mantenedor de espacio",so:"N"},implante:{n:"Implante",so:"A",def:1}};
+const nomT=(t,p)=>t==="endodoncia"&&p&&leche(p)?"Pulpotomía o pulpectomía":T[t].n,sirve=t=>!T[t].so||T[t].so===(P.nino?"N":"A");
+const GR={ini:["Inicial","ICDAS 1 y 2"],mod:["Moderada","ICDAS 3 y 4"],ext:["Extensa","ICDAS 5 y 6"]};
+const nomH=x=>x.t!=="caries"?nomT(x.t,x.p):"Caries"+[x.sec?"secundaria":"",x.g?GR[x.g][0].toLowerCase():"",x.act||""].filter(Boolean).map((v,i)=>(i?", ":" ")+v).join("");
+/* tratamientos: nombre, efecto en el dibujo, si va por cara */
+const TR={BF:["Barniz de flúor","",1],FDP:["Fluoruro diamino de plata","",1],SEL:["Sellante","sellante",1],RES:["Restauración de resina","restauracion",1],IVI:["Restauración de ionómero","restauracion",1],COR:["Corona","corona"],CAC:["Corona de acero","corona"],END:["Tratamiento de conducto","endodoncia"],PUP:["Pulpotomía","endodoncia"],PUE:["Pulpectomía","endodoncia"],EXO:["Exodoncia","ausente"],IMP:["Implante","implante"],CSI:["Corona sobre implante","corona"],PF:["Puente fijo",""],PPR:["Prótesis parcial removible",""],MAN:["Mantenedor de espacio","mantenedor"],CTR:["Control de la erupción",""],PLA:["Plano de relajación",""]};
+function opciones(x){const l=leche(x.p);switch(x.t){case"caries":return x.g==="ini"?["BF","SEL","FDP"]:x.g==="ext"?(l?["CAC","PUP","PUE","EXO"]:["RES","COR","END","EXO"]):l?["IVI","RES","CAC"]:["RES","IVI"];
+ case"fractura":return l?["RES","CAC","EXO"]:["RES","COR","END"];case"desgaste":return["RES","PLA"];case"him":return posterior(x.p)?["BF","SEL","RES","CAC"]:["BF","RES"];case"retenida":return["EXO","CTR"];case"periapical":return l?["PUE","EXO"]:["END","EXO"];case"extraccion":return["EXO"];
+ case"endodoncia":return l?["CAC"]:["COR"];case"ausente":return l?["MAN","CTR"]:P.nino?["CTR"]:["IMP","PF","PPR"];case"implante":return["CSI"]}return[]}
+let ID=1;const h=(p,t,c="",desde="ini",res=0,x={})=>({id:ID++,p,t,cs:[...c],desde,res,...x}),it=(p,k,c="",hecho=0)=>({id:ID++,p,n:TR[k][0],crea:TR[k][1],cs:TR[k][2]?[...c]:[],hecho});
+const AD=[0,1,2,3,4].map(c=>c?[1,2,3,4,5,6,7,8].map(i=>c*10+i):0),LE=[0,5,6,7,8].map(c=>c?[1,2,3,4,5].map(i=>c*10+i):0);
+/* arc: piezas de cada cuadrante, de la línea media hacia atrás. ex: definitivo que sale junto a uno de leche */
+const PAC=[
+{n:"María José Núñez Soto",e:"34 años",al:"Alergia: penicilina",arc:AD,ex:[],hz:[h(16,"caries","O","ini",0,{g:"mod",act:"activa"}),h(26,"restauracion","MO"),h(36,"caries","OD","ini",1),h(36,"restauracion","OD","hoy"),h(46,"ausente"),h(24,"caries","D","ini",0,{g:"ini"}),h(11,"caries","M","ini",1),h(11,"restauracion","M","hoy"),h(37,"sellante","O"),h(25,"endodoncia"),h(48,"extraccion")],pl:[it(36,"RES","OD",1),it(11,"RES","M",1),it(16,"RES","O"),it(25,"COR"),it(46,"IMP"),it(48,"EXO")],at:[["18-12-2026","Restauración de resina en 36 OD","Sin complicaciones. (DEMO)"],["04-12-2026","Restauración de resina en 11 M","Se revisa el contacto con 21. (DEMO)"],["27-11-2026","Examen y diagnóstico","Primera visita. (DEMO)"]]},
+{n:"Ramón Carrasco Bravo",e:"41 años",al:"",arc:AD,ex:[],hz:[h(14,"restauracion","O"),h(45,"restauracion","O"),h(17,"sellante","O"),h(33,"desgaste","V"),h(34,"desgaste","V")],pl:[it(33,"RES","V"),it(34,"RES","V")],at:[["10-12-2026","Restauración de resina en 45 O","(DEMO)"]]},
+{n:"Luis Alberto Fuentes",e:"67 años",al:"En uso: anticoagulante",arc:AD,ex:[],hz:[18,28,38,48,36,35,46,47].map(p=>h(p,"ausente")).concat([h(13,"corona"),h(13,"endodoncia"),h(23,"caries","V","ini",0,{g:"mod"}),h(16,"extraccion"),h(16,"periapical")]),pl:[it(23,"IVI","V"),it(16,"EXO")],at:[["15-12-2026","Examen y diagnóstico","Se conversa alternativa de prótesis. (DEMO)"]]},
+{n:"Patricia Vergara Lagos",e:"45 años",al:"",arc:AD,ex:[],hz:[h(46,"implante"),h(46,"corona","","hoy"),h(27,"caries","MO","ini",0,{g:"ext",act:"activa"}),h(12,"fractura","O")],pl:[it(27,"END"),it(27,"COR"),it(12,"RES","O")],at:[["11-12-2026","Corona sobre implante en 46","Ajuste de oclusión. (DEMO)"]]},
+{n:"Tomás Rojas Pinto",e:"7 años",al:"",nino:1,caso:"El 41 y el 31 salen por dentro y los de leche no se caen",arc:[0,[11,52,53,54,55,16],[21,62,63,64,65,26],[71,72,73,74,75,36],[81,82,83,84,85,46]],ex:[{p:41,ref:81,z:-3.9,sub:2.2},{p:31,ref:71,z:-3.9,sub:2.9}],hz:[h(81,"retenida"),h(71,"retenida"),h(84,"caries","O","ini",0,{g:"mod",act:"activa"}),h(16,"him","O"),h(36,"sellante","O")],pl:[it(81,"EXO"),it(71,"EXO"),it(84,"IVI","O")],at:[["17-12-2026","Examen y diagnóstico","Asiste con su madre. (DEMO)"]]},
+{n:"Martina Soto Leiva",e:"11 años",al:"Alergia: látex",nino:1,caso:"El colmillo definitivo baja por encima del de leche",arc:[0,[11,12,53,14,55,16],[21,22,23,24,65,26],[31,32,33,34,75,36],[41,42,43,44,85,46]],ex:[{p:13,ref:53,z:4.5,sub:3.6}],hz:[h(53,"retenida"),h(65,"caries","D","ini",0,{g:"ini"}),h(16,"sellante","O"),h(26,"sellante","O"),h(11,"fractura","O","ini",1),h(11,"restauracion","O","hoy")],pl:[it(11,"RES","O",1),it(53,"EXO"),it(65,"BF","D")],at:[["14-12-2026","Restauración de resina en 11 I","Fractura por caída. (DEMO)"]]},
+{n:"Emilia Castro Díaz",e:"4 años",al:"",nino:1,caso:"Solo dientes de leche, con caries avanzada y una pérdida temprana",arc:LE,ex:[],hz:[h(75,"caries","OD","ini",0,{g:"ext",act:"activa"}),h(84,"endodoncia"),h(84,"corona"),h(51,"caries","M","ini",0,{g:"ini"}),h(61,"caries","M","ini",0,{g:"ini"}),h(64,"ausente")],pl:[it(75,"PUP"),it(75,"CAC"),it(64,"MAN"),it(51,"BF","M"),it(61,"BF","M")],at:[["16-12-2026","Pulpotomía y corona de acero en 84","Buena cooperación. (DEMO)"]]}];
+let P=PAC[0],momento="hoy",sel=null,cSel=[],pila=[];
+const piezas=()=>[1,2,3,4].flatMap(c=>P.arc[c]).concat(P.ex.map(x=>x.p)),fila=c=>P.arc[c].flatMap(p=>[p,...P.ex.filter(x=>x.ref===p).map(x=>x.p)]);
+const SANA={restauracion:["caries","fractura","desgaste","him"],corona:["caries","fractura","him"]};
+function vis(m=momento){let a=P.hz.filter(x=>m==="ini"?x.desde==="ini":!x.res).map(x=>({...x}));if(m==="fin")for(const i of P.pl)if(!i.hecho)a=efecto(a,i);return a}
+function efecto(a,i){if(!i.crea)return a;const s=SANA[i.crea]||[];if(i.crea==="ausente"||i.crea==="implante")a=a.filter(x=>x.p!==i.p);
+ if(T[i.crea].cara)a=a.map(x=>x.p===i.p&&(x.t===i.crea||s.includes(x.t))?{...x,cs:x.cs.filter(c=>!i.cs.includes(c))}:x).filter(x=>!T[x.t].cara||x.cs.length);
+ else a=a.filter(x=>!(x.p===i.p&&(x.t===i.crea||s.includes(x.t))));
+ a.push({id:ID++,p:i.p,t:i.crea,cs:[...i.cs],desde:"hoy",res:0});return a}
+const de=(p,a)=>a.filter(x=>x.p===p),hay=(p,t,a)=>a.some(x=>x.p===p&&x.t===t);
+function estado(p,a){const f=de(p,a),pend=momento==="hoy"?P.pl.filter(i=>!i.hecho&&i.p===p):[],c={},v=(t,k)=>f.find(x=>x.t===t&&x.cs.includes(k));
+ for(const k of CARAS){const ca=v("caries",k);c[k]=ca?({ini:5,ext:6}[ca.g]||1):v("fractura",k)?7:v("desgaste",k)?8:v("restauracion",k)?2:v("sellante",k)?3:v("him",k)?9:pend.some(i=>i.crea&&i.cs.includes(k))?4:0}
+ const t=x=>hay(p,x,a),pe=x=>pend.some(i=>i.crea===x);return{c,corona:t("corona"),endo:t("endodoncia"),ext:t("extraccion"),aus:t("ausente"),imp:t("implante"),ret:t("retenida"),peri:t("periapical"),man:t("mantenedor"),pm:pe("mantenedor"),pc:pe("corona"),pi:pe("implante")}}
+function motivo(t){if(!sel)return"Elija una pieza";const a=vis(),D=T[t];
+ if(D.tmp&&!leche(sel))return"Solo para dientes de leche";if(D.def&&leche(sel))return"Solo para dientes definitivos";
+ if(hay(sel,"implante",a)&&t!=="corona")return t==="implante"?"Ya registrado":"La pieza tiene un implante";
+ if(hay(sel,"ausente",a)){if(t==="ausente")return"Ya registrado";if(t!=="implante"&&t!=="mantenedor")return"La pieza está ausente"}else if(t==="mantenedor")return"Se usa donde falta una pieza";
+ if(D.cara&&!cSel.length)return"Elija al menos una cara";
+ if(D.cara?a.some(x=>x.p===sel&&x.t===t&&x.cs.some(c=>cSel.includes(c))):hay(sel,t,a))return"Ya registrado";return""}
+const foto=()=>{pila.push([P,JSON.stringify([P.hz,P.pl,P.at])]);if(pila.length>40)pila.shift()};
+/* ---------- Dibujo de símbolos ---------- */
+const cua=f=>`<rect x="2" y="2" width="16" height="16" rx="3" fill="url(#${f})" stroke="#74898c"/>`;
+const IC={fractura:cua("tr7"),desgaste:cua("tr8"),him:cua("tr9"),retenida:'<rect x="2" y="2" width="16" height="16" rx="3" fill="#fff" stroke="#b42318" stroke-width="2" stroke-dasharray="4 2"/><text x="10" y="15" text-anchor="middle" font-size="12.500" font-weight="800" fill="#b42318">R</text>',periapical:'<path d="M5 1h10l-5 11z" fill="#fff" stroke="#74898c"/><circle cx="10" cy="14.500" r="4" fill="#b42318"/>',mantenedor:'<ellipse cx="10" cy="10" rx="8" ry="5" fill="none" stroke="#4f5d6c" stroke-width="2.600"/>',caries:'<rect x="2" y="2" width="16" height="16" rx="3" fill="url(#tr)" stroke="#b42318" stroke-width="1.500"/>',restauracion:'<rect x="2" y="2" width="16" height="16" rx="3" fill="#1d4ed8"/>',sellante:'<rect x="2" y="2" width="16" height="16" rx="3" fill="#fff" stroke="#1d4ed8"/><text x="10" y="15" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">S</text>',corona:'<circle cx="10" cy="10" r="7" fill="none" stroke="#1d4ed8" stroke-width="3.500"/>',endodoncia:'<path d="M5 2h10l-5 16z" fill="#fff" stroke="#74898c"/><path d="M10 3v12" stroke="#1d4ed8" stroke-width="3"/>',extraccion:'<path d="M3 13 13 3M7 17 17 7" stroke="#b42318" stroke-width="2.600"/>',ausente:'<path d="M4 4l12 12M16 4 4 16" stroke="#4f5d6c" stroke-width="2.600"/>',implante:'<path d="M10 2v16M5 4h10M6 8h8M7 12h6M8 16h4" stroke="#1d4ed8" stroke-width="2.200"/>',plan:'<rect x="2" y="2" width="16" height="16" rx="3" fill="#fff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3.500 2.500"/>'};
+const ic=t=>`<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">${IC[t]}</svg>`;
+document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tr" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f6b8b2"/><rect width="2.600" height="5" fill="#b42318"/></pattern><pattern id="tr5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="1.600" height="6" fill="#b42318"/></pattern><pattern id="tr6" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#8f150c"/><rect width="1" height="5" fill="#e58a81"/></pattern><pattern id="tr7" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#fff"/><path d="M0 4l2.500-3 2.500 4L7.500 1 10 4" fill="none" stroke="#b42318" stroke-width="1.500"/></pattern><pattern id="tr8" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.500" cy="2.500" r="1.400" fill="#b42318"/></pattern><pattern id="tr9" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4e4b8"/><circle cx="2" cy="2" r="1.700" fill="#b98a35"/><circle cx="6" cy="5.500" r="1.200" fill="#b98a35"/></pattern></defs></svg>');
+const icG=g=>ic("caries").replace("url(#tr)",`url(#tr${{ini:5,ext:6}[g]||""})`);
+function leyenda(){$("#ley").innerHTML=Object.keys(GR).map(g=>`<span>${icG(g)}Caries ${GR[g][0].toLowerCase()}</span>`).join("")+Object.keys(T).filter(t=>t!=="caries"&&sirve(t)).map(t=>`<span>${ic(t)}${T[t].n}</span>`).join("")+`<span>${ic("plan")}Pendiente en el plan</span>`}
+/* ---------- Odontograma 2D ---------- */
+function dibujar2(){const a=vis(),FI=[fila(1).reverse(),fila(2),fila(4).reverse(),fila(3)],N=Math.max(...FI.map(f=>f.length));$("#o2").innerHTML=FI.map((F,k)=>{const up=k<2,ox=k%2?0:(N-F.length)*44;return`<div><h3>${["Superior derecho","Superior izquierdo","Inferior derecho","Inferior izquierdo"][k]}</h3><svg viewBox="0 0 ${N*44} 92">`+F.map((p,i)=>{const e=estado(p,a),x=ox+i*44+4,y=up?34:18,s=36,k1=10,izq=q(p)===1||q(p)===4;
+ const pol={V:up?"top":"bot",L:up?"bot":"top",M:izq?"der":"izq",D:izq?"izq":"der",O:"cen"},g={top:[[0,0],[s,0],[s-k1,k1],[k1,k1]],bot:[[0,s],[s,s],[s-k1,s-k1],[k1,s-k1]],izq:[[0,0],[k1,k1],[k1,s-k1],[0,s]],der:[[s,0],[s-k1,k1],[s-k1,s-k1],[s,s]],cen:[[k1,k1],[s-k1,k1],[s-k1,s-k1],[k1,s-k1]]};
+ const ry=up?y-2:y+s+2,sg=up?-1:1,mol=molar(p),nue=P.ex.some(z=>z.p===p);let o=`<g class="d${sel===p?" sel":""}" data-p="${p}" ${e.aus&&!e.imp?'opacity=".45"':""}>`;
+ if(!e.imp)o+=mol?`<path class="r" d="M${x+4} ${ry}L${x+9} ${ry+sg*24}L${x+18} ${ry+sg*10}L${x+27} ${ry+sg*24}L${x+32} ${ry}z"/>`:`<path class="r" d="M${x+9} ${ry}L${x+18} ${ry+sg*27}L${x+27} ${ry}z"/>`;
+ else o+=`<path d="M${x+18} ${ry}v${sg*26}M${x+8} ${ry+sg*3}h20M${x+10} ${ry+sg*10}h16M${x+12} ${ry+sg*17}h12M${x+14} ${ry+sg*24}h8" stroke="#1d4ed8" stroke-width="2.500"/>`;
+ if(e.endo)o+=`<path d="M${x+18} ${ry}v${sg*(mol?10:22)}" stroke="#1d4ed8" stroke-width="3.500"/>`;
+ for(const c of CARAS){const pts=g[pol[c]].map(v=>(x+v[0])+","+(y+v[1])).join(" "),st=e.c[c];o+=`<polygon class="c" data-c="${c}" points="${pts}" ${st===1||st>4?`style="fill:url(#tr${st>4?st:""})"`:st===2?'style="fill:#1d4ed8"':st===4?'style="stroke:#1d4ed8;stroke-width:2;stroke-dasharray:3 2"':sel===p&&cSel.includes(c)?'style="fill:var(--ac2)"':""}><title>${p}, ${rotC(p,c)[1]}</title></polygon>`;
+  if(st===3){const m=g[pol[c]].reduce((u,v)=>[u[0]+v[0]/4,u[1]+v[1]/4],[0,0]);o+=`<text x="${x+m[0]}" y="${y+m[1]+4}" style="fill:#1d4ed8;pointer-events:none">S</text>`}}
+ const nx='pointer-events="none" fill="none"';
+ if(e.corona||e.pc)o+=`<rect ${nx} x="${x-1.5}" y="${y-1.5}" width="39" height="39" rx="7" stroke="#1d4ed8" stroke-width="${e.corona?4:2}" ${e.corona?"":'stroke-dasharray="4 3"'}/>`;
+ if(e.pi)o+=`<rect ${nx} x="${x+7}" y="${up?4:y+s+2}" width="22" height="28" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>`;
+ if(e.ret)o+=`<rect ${nx} x="${x-2}" y="${y-2}" width="40" height="40" rx="6" stroke="#b42318" stroke-width="2.500" stroke-dasharray="6 3"/><text pointer-events="none" x="${x+18}" y="${y+23}" style="fill:#b42318;font-size:14px">R</text>`;
+ if(e.peri)o+=`<circle ${nx} cx="${x+(mol?9:18)}" cy="${ry+sg*24}" r="5" style="fill:#b42318"/>`;
+ if(e.man||e.pm)o+=`<ellipse ${nx} cx="${x+18}" cy="${y+18}" rx="20" ry="11" stroke="${e.man?"#4f5d6c":"#1d4ed8"}" stroke-width="3" ${e.man?"":'stroke-dasharray="4 3"'}/>`;
+ if(e.ext)o+=`<path ${nx} d="M${x+2} ${y+26}L${x+26} ${y+2}M${x+10} ${y+34}L${x+34} ${y+10}" stroke="#b42318" stroke-width="3"/>`;
+ if(e.aus&&!e.imp)o+=`<path ${nx} d="M${x+2} ${y+2}l32 32m0-32-32 32" stroke="#4f5d6c" stroke-width="3"/>`;
+ return o+`<text x="${x+18}" y="${up?85:12}" ${nue?'style="fill:var(--ac);font-weight:800"':""}>${p}${nue?" sale":""}</text></g>`}).join("")+"</svg></div>"}).join("")}
+$("#o2").onclick=e=>{const g=e.target.closest(".d");if(g)elegir(+g.dataset.p,e.target.dataset.c)};
+/* ---------- Panel de la pieza ---------- */
+function elegir(p,c){if(p!==sel){sel=p;cSel=c?[c]:[]}else if(c)cSel=cSel.includes(c)?cSel.filter(x=>x!==c):[...cSel,c];pintar()}
+const detalle=x=>`<div class="det"><p>Avance</p><div>${Object.keys(GR).map(g=>`<button data-x="${x.id}" data-kk="g" data-vv="${g}" aria-pressed="${x.g===g}">${GR[g][0]}<small>${GR[g][1]}</small></button>`).join("")}</div><p>Actividad</p><div>${["activa","detenida"].map(v=>`<button data-x="${x.id}" data-kk="act" data-vv="${v}" aria-pressed="${x.act===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join("")}</div><p>Origen</p><div><button data-x="${x.id}" data-kk="sec" data-vv="1" aria-pressed="${!!x.sec}">Secundaria<small>junto a una restauración</small></button></div></div>`;
+const planes=x=>{const o=opciones(x).filter(k=>!P.pl.some(i=>!i.hecho&&i.p===x.p&&i.n===TR[k][0]));return o.length?`<div class="det"><p>Agregar al plan</p><div>${o.map(k=>`<button data-plan="${x.id}" data-tr="${k}">${TR[k][0]}</button>`).join("")}</div></div>`:""};
+function panel(){const el=$("#panel");$("#cerca").disabled=!sel;if(!sel){el.innerHTML=`<h2>Elija una pieza</h2><p class="s">Haga clic en un diente. Puede marcar una cara, varias, o la pieza completa.</p><label><h3>O búsquela por número</h3><select class="txt" id="ir" style="margin-top:8px"><option value="">Pieza…</option>${piezas().sort((x,y)=>x-y).map(p=>`<option value="${p}">${p} · ${nombre(p)}</option>`).join("")}</select></label>`;$("#ir").onchange=e=>elegir(+e.target.value);return}
+ const a=vis(),f=de(sel,a),exA=P.ex.find(x=>x.p===sel),exB=P.ex.find(x=>x.ref===sel),lado=x=>x.z<0?"por dentro":"por fuera, encima",aviE=exA&&!hay(exA.ref,"ausente",a)?`Está saliendo ${lado(exA)} de la pieza ${exA.ref}, que todavía no se cae.`:exB&&!hay(sel,"ausente",a)?`La pieza definitiva ${exB.p} está saliendo ${lado(exB)} de esta.`:leche(sel)&&!piezas().includes(suc(sel))?`Debajo viene la definitiva ${suc(sel)}.`:"",pe=P.pl.filter(i=>i.p===sel&&!i.hecho),lee=momento!=="hoy";
+ el.innerHTML=`<div class="fila entre" style="flex-wrap:nowrap"><div><h2>Pieza ${sel}</h2><p class="s">${nombre(sel)}</p></div><button class="mini" id="soltar">Cerrar</button></div>
+ ${aviE?`<p class="nota">${aviE}</p>`:""}<div>${f.length?f.map(x=>`<div class="hz">${x.t==="caries"?icG(x.g):ic(x.t)}<span>${nomH(x)}${x.cs.length?" en "+txC(sel,x.cs):""}</span></div>${!lee&&x.t==="caries"?detalle(x):""}${!lee?planes(x):""}`).join(""):'<p class="s">Sin hallazgos registrados.</p>'}</div>
+ ${pe.length&&!lee?`<div><h3>Pendiente en el plan</h3>${pe.map(i=>`<div class="hz">${ic("plan")}<span>${i.n}${i.cs.length?" en "+txC(sel,i.cs):""}</span><button class="mini" data-hecho="${i.id}">Marcar realizada</button></div>`).join("")}</div>`:""}
+ ${lee?`<p class="s">${momento==="ini"?"Así estaba en la primera visita.":"Así quedaría al completar el plan."} Para registrar, vuelva a «Hoy».</p>`:`<div class="pila" style="gap:9px"><h3>Caras</h3><div class="caras">${["M","O","D","V","L"].map(c=>`<button data-c="${c}" aria-pressed="${cSel.includes(c)}">${rotC(sel,c)[0]}<small>${rotC(sel,c)[1]}</small></button>`).join("")}</div></div>
+ <div class="pila" style="gap:9px"><h3>Registrar</h3><div class="tipos">${Object.keys(T).filter(t=>sirve(t)&&!(T[t].tmp&&!leche(sel))&&!(T[t].def&&leche(sel))).map(t=>{const m=motivo(t);return`<button data-t="${t}" ${m?`disabled title="${m}"`:""}>${ic(t)}${nomT(t,sel)}</button>`}).join("")}</div><p class="s">Lo que va en una parte del diente, como caries o restauración, necesita elegir antes una cara.</p></div>`}`}
+$("#panel").onclick=e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;if(b.id==="soltar"){sel=null;cSel=[];return pintar()}
+ if(D.c)return elegir(sel,D.c);
+ if(D.x){foto();const x=P.hz.find(z=>z.id==D.x);x[D.kk]=x[D.kk]===D.vv?"":D.vv;pintar();const f=$(`#panel [data-x="${D.x}"][data-vv="${D.vv}"]`);f&&f.focus();return}
+ if(D.t){foto();const cs=T[D.t].cara?[...cSel]:[];if(D.t==="ausente"||D.t==="implante"){P.hz.forEach(x=>{if(x.p===sel)x.res=1});P.pl=P.pl.filter(i=>i.hecho||i.p!==sel)}P.hz.push({id:ID++,p:sel,t:D.t,cs,desde:"hoy",res:0});aviso(`Registrado en ${sel}: ${nomT(D.t,sel).toLowerCase()} ${txC(sel,cs)}`.trim());cSel=[];pintar()}
+ if(D.plan){foto();const x=P.hz.find(z=>z.id==D.plan);P.pl.push(it(sel,D.tr,x.cs.join("")));aviso("Agregado al plan: "+TR[D.tr][0].toLowerCase());pintar()}
+ if(D.hecho)hacer(+D.hecho)};
+function hacer(id){foto();const i=P.pl.find(x=>x.id===id),antes=P.hz.filter(x=>!x.res),tras=efecto(antes.map(x=>({...x})),i),k=new Map(tras.map(x=>[x.id,x])),nue=[];
+ for(const x of antes){const y=k.get(x.id);if(!y)x.res=1;else if(y.cs.length!==x.cs.length){x.res=1;nue.push({...y,id:ID++})}k.delete(x.id)}
+ P.hz.push(...nue,...k.values());i.hecho=1;const f=new Date().toLocaleDateString("es-CL");P.at.unshift([f,`${i.n} en ${i.p} ${txC(i.p,i.cs)}`.trim(),"Registrada desde el plan. (DEMO)"]);P.pl=P.pl.filter(x=>x.hecho||x.p!==i.p||i.crea!=="ausente");aviso(i.crea?"Prestación realizada. El odontograma quedó al día.":"Prestación realizada. La caries sigue registrada.");pintar()}
+/* ---------- Plan, atenciones, archivos ---------- */
+const PRE='<span class="pill sol">Precio provisional</span>';
+function plan(){const fila=i=>`<li><div class="fila" style="padding:var(--esp) 4px">${ic(i.hecho&&i.crea||"plan")}<div class="g" style="min-width:170px"><b>${i.n}</b><span class="s">Pieza ${i.p}${i.cs.length?", "+i.cs.map(c=>rotC(i.p,c)[1].toLowerCase()).join(" y "):""}</span></div>${PRE}${i.hecho?'<span class="pill">Realizada</span>':`<button class="b" data-h="${i.id}">Marcar realizada</button>`}</div></li>`,pe=P.pl.filter(i=>!i.hecho),he=P.pl.filter(i=>i.hecho);
+ $("#p-plan").innerHTML=`<div class="t"><div class="fila entre"><h2>Plan de tratamiento</h2><span class="s">${he.length} de ${P.pl.length} realizadas</span></div>${P.pl.length?`<div style="height:9px;border-radius:9px;background:var(--tenue);margin-top:12px;overflow:hidden"><div style="height:100%;width:${he.length/P.pl.length*100}%;background:var(--ac);border-radius:9px;transition:width var(--mov)"></div></div>`:""}<ul class="lista">${pe.concat(he).map(fila).join("")||'<li><p class="s" style="padding:14px 0">El plan no tiene prestaciones. Agréguelas desde un hallazgo del odontograma.</p></li>'}</ul></div><div class="t fila entre"><div><h3>Total del presupuesto</h3><p class="s">Se calculará cuando la consulta defina sus valores.</p></div>${PRE}</div>`;
+ $$("#p-plan [data-h]").forEach(b=>b.onclick=()=>hacer(+b.dataset.h));
+ $("#p-ate").innerHTML=`<div class="t"><h2>Atenciones</h2><ul class="lista">${P.at.map(x=>`<li style="padding:var(--esp) 4px"><div class="fila entre"><b>${x[1]}</b><span class="s">${x[0]}</span></div><p class="s">${x[2]}</p></li>`).join("")}</ul></div>`}
+function archivos(fs){for(const f of fs){const g=document.createElement("figure");if(/^image\/(png|jpeg)$/.test(f.type)){const m=new Image;m.alt=f.name;m.src=URL.createObjectURL(f);g.append(m)}else{const x=document.createElement("div");x.className="doc";x.textContent="PDF";g.append(x)}const c=document.createElement("figcaption");c.textContent=f.name;g.append(c);$("#archs").prepend(g)}}
+$("#arch").onchange=e=>archivos(e.target.files);const dr=$("#drop");dr.ondragover=e=>{e.preventDefault();dr.classList.add("on")};dr.ondragleave=()=>dr.classList.remove("on");dr.ondrop=e=>{e.preventDefault();dr.classList.remove("on");archivos([...e.dataTransfer.files].filter(f=>/^(image\/(png|jpeg)|application\/pdf)$/.test(f.type)))};
+/* ---------- Navegación ---------- */
+const VI=["inicio","adultos","ninos","ficha"];
+function ruta(){let v=location.hash.slice(1);if(!VI.includes(v))v="inicio";VI.forEach(x=>$("#v-"+x).classList.toggle("ve",x===v));$$("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);window.medir3&&medir3()}
+addEventListener("hashchange",ruta);
+function abrir(i){if(P!==PAC[i]){P=PAC[i];sel=null;cSel=[];$("#archs").innerHTML=""}momento="hoy";pintar();location.hash="ficha"}
+const ini=n=>n.split(" ").slice(0,2).map(x=>x[0]).join(""),fP=(x,e="")=>`<li><button class="f" data-i="${PAC.indexOf(x)}">${e||`<span class="av">${ini(x.n)}</span>`}<span class="g"><b>${x.n}</b><span class="s">${x.e}${x.al?" · "+x.al:""}${x.caso?" · "+x.caso:""}</span></span><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></li>`;
+$("#citas").innerHTML=[["09:30",0],["10:15",4],["11:00",5],["12:30",2],["15:00",6]].map(([t,i])=>fP(PAC[i],`<span class="hora">${t}</span>`)).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){abrir(+b.dataset.i);if(b.dataset.v){tab="odo";modo="3";pintar();window.verCaso&&verCaso(b.dataset.v)}}});
+const GUIA={A:[["Caries y desgaste",[["Caries inicial","Barniz de flúor, sellante, control"],["Caries moderada","Resina, ionómero o incrustación"],["Caries extensa","Restauración amplia, corona, tratamiento de conducto o exodoncia"],["Caries secundaria, junto a una restauración","Reparar o cambiar la restauración"],["Caries de raíz","Flúor, ionómero, control"],["Fractura","Resina, corona o tratamiento de conducto"],["Desgaste: abrasión, erosión, atrición","Controlar la causa, resina, plano de relajación"],["Sensibilidad","Desensibilizante, flúor"]]],
+["Nervio y raíz",[["Pulpitis reversible","Retirar la caries, proteger el nervio y restaurar"],["Pulpitis irreversible","Tratamiento de conducto o exodoncia"],["Necrosis o lesión periapical","Tratamiento de conducto, retratamiento, cirugía apical o exodoncia"],["Absceso","Drenaje y tratamiento de la causa"]]],
+["Encías",[["Gingivitis","Instrucción de higiene, destartraje"],["Periodontitis","Destartraje subgingival, pulido radicular, cirugía periodontal, mantención"],["Recesión de encía","Control, desensibilizante, injerto"]]],
+["Piezas perdidas o incluidas",[["Pérdida de una o más piezas","Implante, puente fijo, prótesis parcial"],["Sin piezas en la arcada","Prótesis total, con o sin implantes"],["Tercer molar incluido","Control o exodoncia"]]],
+["Mordida y mucosa",[["Bruxismo","Plano de relajación, control"],["Dolor de la articulación","Plano de relajación, derivación, kinesiología"],["Mala posición dental","Evaluación de ortodoncia"],["Lesión de mucosa que no cicatriza","Control cercano, biopsia o derivación"]]]],
+N:[["Recambio de dientes",[["Diente de leche retenido, con el definitivo saliendo","Control si está suelto, exodoncia del diente de leche"],["Erupción fuera de lugar","Control, aparato, exodoncia del de leche u ortodoncia"],["Anquilosis: diente de leche hundido","Control, restauración o exodoncia"],["Pérdida temprana de un diente de leche","Mantenedor de espacio"],["Pieza supernumeraria","Control o exodoncia"],["Falta congénita de un definitivo","Conservar el de leche, ortodoncia"]]],
+["Caries",[["Caries inicial","Barniz de flúor, sellante, fluoruro diamino de plata"],["Caries moderada","Ionómero, resina o corona de acero"],["Caries extensa","Corona de acero, pulpotomía, pulpectomía o exodoncia"],["Caries temprana de la infancia","Plan preventivo, restauraciones y coronas"]]],
+["Nervio",[["Pulpitis reversible en diente de leche","Protección pulpar indirecta o pulpotomía"],["Pulpitis irreversible o necrosis en diente de leche","Pulpectomía o exodoncia"],["Daño del nervio en un definitivo inmaduro","Apexogénesis o apexificación"]]],
+["Golpes",[["Fractura","Resina, reponer el fragmento, control del nervio"],["Diente movido por un golpe","Reposición, ferulización, control"],["Definitivo salido por completo","Urgencia: reimplante inmediato"],["De leche salido por completo","No se reimplanta. Control"]]],
+["Desarrollo y hábitos",[["Hipomineralización de molares e incisivos","Flúor, sellante, resina o corona de acero"],["Fluorosis","Control, microabrasión, infiltración"],["Gingivitis","Higiene supervisada, limpieza"],["Mordida cruzada o abierta","Evaluación de ortodoncia temprana"],["Succión del dedo o chupete","Orientación a la familia, aparato"],["Frenillo corto","Evaluación, frenectomía"]]]]};
+const sinT=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+for(const[k,id,ti,su]of[["A","adultos","Adultos","Dientes definitivos."],["N","ninos","Niños","Dientes de leche, y el recambio con los definitivos."]]){const L=PAC.filter(x=>!!x.nino===(k==="N"));
+ $("#v-"+id).innerHTML=`<div><h1>${ti}</h1><p class="s">${su}</p></div>${k==="N"?`<div class="caso"><div><h2>El definitivo sale y el de leche no se cae</h2><p>Tomás tiene dos dientes saliendo por dentro de los de leche. Al marcar la exodoncia como realizada, el definitivo ocupa su lugar.</p></div><button class="b p" data-i="4" data-v="inf">Ver el caso en 3D</button></div>`:""}<div class="t"><h2>Pacientes</h2><ul class="lista">${L.map(x=>fP(x)).join("")}</ul></div><div class="fila entre" style="margin-top:8px"><div><h2>Diagnósticos y tratamientos</h2><p class="s">Opciones frecuentes. La decisión es del profesional. Lista por validar con un odontólogo.</p></div><label class="busca" style="flex:1 1 260px;max-width:380px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="g${k}" placeholder="Buscar" aria-label="Buscar diagnóstico o tratamiento"></label></div><div class="gu" id="l${k}"></div>`;
+ const pi=()=>{const v=sinT($("#g"+k).value.trim());$("#l"+k).innerHTML=GUIA[k].map(([g,f])=>{const m=f.filter(x=>sinT(x.join(" ")+g).includes(v));return m.length?`<div class="t"><h3>${g}</h3><dl>${m.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>`:""}).join("")||'<p class="s">Sin coincidencias. Pruebe con otra palabra.</p>'};$("#g"+k).oninput=pi;pi()}
+const nor=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();$("#q").oninput=e=>{const v=nor(e.target.value.trim());const r=v?PAC.filter(x=>nor(x.n).includes(v)):[];$("#res").innerHTML=!v?"":r.map(x=>fP(x)).join("")||'<li><p class="s" style="padding:10px 0">Sin coincidencias. Pruebe con otro nombre.</p></li>'};
+$("#hoy").textContent=new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})+". Cinco citas de ejemplo.";
+const TAB=[["odo","Odontograma"],["plan","Plan y presupuesto"],["ate","Atenciones"],["arch","Archivos"]];let tab="odo";$("#tabs").innerHTML=TAB.map(t=>`<button data-b="${t[0]}">${t[1]}</button>`).join("");
+$("#tabs").onclick=e=>{if(e.target.dataset.b){tab=e.target.dataset.b;pintar()}};let modo="3";$("#modo").onclick=e=>{if(e.target.dataset.m){modo=e.target.dataset.m;pintar()}};$("#mom").onclick=e=>{if(e.target.dataset.t){momento=e.target.dataset.t;pintar()}};
+$("#deshacer").onclick=()=>{const u=pila.pop();if(u){[u[0].hz,u[0].pl,u[0].at]=JSON.parse(u[1]);P=u[0];pintar();aviso("Último cambio deshecho")}};
+let tA;function aviso(t){$("#av").textContent=t;$("#av").classList.add("on");clearTimeout(tA);tA=setTimeout(()=>$("#av").classList.remove("on"),2600)}
+const pr=(s,k,v)=>$$(s+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[k]===v));
+function pintar(){$("#fn").textContent=P.n;$("#fd").textContent=P.e+" · Ficha "+(PAC.indexOf(P)+1)+" · "+(P.nino?"Niños":"Adultos")+" · Paciente DEMO";$("#fa").innerHTML=P.al?`<div class="alerta"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4M12 16.500v.1"/></svg>${P.al}</div>`:'<p class="s">Sin alertas registradas</p>';
+ TAB.forEach(t=>$("#p-"+t[0]).hidden=t[0]!==tab);pr("#tabs","b",tab);pr("#modo","m",modo);pr("#mom","t",momento);$("#caja3").hidden=modo!=="3";$("#caja3").style.display=modo==="3"?"":"none";$("#caja2").hidden=modo!=="2";$("#deshacer").disabled=!pila.length;
+ $("#hacer").innerHTML=PAC.filter(x=>x.pl.some(i=>!i.hecho)).map(x=>`<li><button class="f" data-i="${PAC.indexOf(x)}"><span class="g"><b>${x.n}</b><span class="s">${x.pl.filter(i=>!i.hecho).length} por hacer en su plan</span></span></button></li>`).join("");
+ leyenda();$("#notaN").hidden=!P.nino||modo!=="3";panel();plan();dibujar2();window.pintar3&&pintar3()}
+/* ---------- Personalizar ---------- */
+let G={acento:"agua",tema:"claro",densidad:"comoda",mov:"si",nom:"Consulta DEMO"};try{Object.assign(G,JSON.parse(localStorage.getItem("demo-dental")||"{}"))}catch{}
+function gusto(){for(const k of["acento","tema","densidad","mov"]){document.documentElement.dataset[k]=G[k];$$(`[data-k=${k}] button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===G[k]))}$$("[data-consulta]").forEach(x=>x.textContent=G.nom||"Consulta DEMO");try{localStorage.setItem("demo-dental",JSON.stringify(G))}catch{}}
+$("#nomc").value=G.nom;$("#nomc").oninput=e=>{G.nom=e.target.value.trim();gusto()};$$("[data-k] button").forEach(b=>b.onclick=()=>{G[b.parentNode.dataset.k]=b.dataset.o;gusto()});
+$("#abrirP").onclick=()=>{$("#per").hidden=false;$("#cerrarP").focus()};const cP=()=>{$("#per").hidden=true;$("#abrirP").focus()};$("#cerrarP").onclick=cP;$("#per").onkeydown=e=>{if(e.key==="Escape")cP()};
+gusto();ruta();pintar();
+</script>
+<script>
+/* ---------- Odontograma 3D: dientes generados con campos de distancia (diseño propio) ---------- */
+(()=>{"use strict";
+const esce=document.querySelector("#esc"),tip=document.querySelector("#tip");let ren;
+try{if(!window.THREE)throw 0;ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{tip.textContent="Este equipo no pudo abrir el modelo 3D. Use la vista 2D.";return}
+/* medidas en mm: A y B mitad del ancho y del fondo; H corona; roots: x0,z0,x1,z1,rx,rz,largo */
+const m3=(k=1,L=12.5)=>[[2.3,2.6,3.2,3.9,2,2.1,L],[-2.2,2.6,-2.9,3.6,1.8,2,L*.95],[.2,-2.5,.3,-4.6,2.4,2.1,L*1.03]].map(r=>r.map((v,i)=>i<6?v*k:v)),m2=(k=1,L=14)=>[[2.6,0,3.2,0,1.8,3.5,L],[-2.5,0,-3.3,0,1.75,3.2,L*.94]].map(r=>r.map((v,i)=>i<6?v*k:v));
+const cS=[[.5,.52,1],[-.46,.52,.94],[.44,-.5,1],[-.5,-.54,.74]],cI=[[.56,.52,1],[-.06,.56,.96],[-.62,.4,.8],[.5,-.52,1],[-.42,-.54,.94]];
+const S={u1:{A:4.3,B:3.5,H:10.5,R:[[0,0,-.4,-.3,2.9,2.8,13]]},u2:{A:3.35,B:3.1,H:9.2,R:[[0,0,-.7,-.3,2.2,2.5,13]]},u3:{A:3.85,B:4,H:10.2,can:1,R:[[0,0,-.7,-.2,2.6,3.4,16.5]]},u4:{A:3.55,B:4.6,H:8.4,cu:[[0,.5,1],[0,-.52,.86]],R:[[0,1.7,-.3,2.5,2.1,1.9,13.5],[0,-1.7,-.3,-2.3,2,1.8,13]]},u5:{A:3.45,B:4.5,H:8.2,cu:[[0,.5,1],[0,-.52,.92]],R:[[0,0,-.6,0,2.1,3.6,14]]},u6:{A:5.1,B:5.6,H:7.6,cu:cS,R:m3()},u7:{A:4.8,B:5.5,H:7.2,cu:cS,R:m3(.93,11.5)},u8:{A:4.3,B:5,H:6.6,cu:cS.slice(0,3),R:m3(.8,10)},
+l1:{A:2.7,B:3,H:9,R:[[0,0,-.2,-.2,1.7,2.6,12.5]]},l2:{A:2.95,B:3.1,H:9.4,R:[[0,0,-.4,-.2,1.8,2.7,13.5]]},l3:{A:3.45,B:3.9,H:10.8,can:1,R:[[0,0,-.6,-.2,2.3,3.3,15.5]]},l4:{A:3.5,B:3.9,H:8.6,cu:[[0,.36,1],[0,-.6,.5]],R:[[0,0,-.5,0,2.2,3.1,14]]},l5:{A:3.6,B:4.1,H:8.2,cu:[[0,.45,1],[.35,-.52,.84],[-.42,-.52,.7]],R:[[0,0,-.6,0,2.3,3.2,14.3]]},l6:{A:5.6,B:5.2,H:7.5,cu:cI,R:m2()},l7:{A:5.3,B:5.1,H:7.1,cu:[[.5,.52,1],[-.5,.52,.95],[.5,-.52,1],[-.5,-.52,.95]],R:m2(.93,13)},l8:{A:5,B:4.8,H:6.7,cu:cI,R:m2(.85,11)},
+tu1:{A:3.3,B:2.6,H:6.2,R:[[0,0,-.2,.5,2.1,2,10]]},tu2:{A:2.65,B:2.5,H:5.8,R:[[0,0,-.3,.4,1.7,1.9,10.5]]},tu3:{A:3.4,B:3.4,H:6.7,can:1,R:[[0,0,-.4,.3,2.2,2.6,12.5]]},tu4:{A:3.65,B:4.2,H:5.2,cu:[[.1,.5,1],[0,-.52,.9]],R:m3(.72,9)},tu5:{A:4.1,B:4.8,H:5.8,cu:cS,R:m3(.86,10)},
+tl1:{A:2.15,B:2.1,H:5.2,R:[[0,0,-.1,.2,1.4,1.7,9]]},tl2:{A:2.2,B:2.2,H:5.4,R:[[0,0,-.2,.2,1.4,1.8,9.5]]},tl3:{A:2.6,B:2.6,H:6.2,can:1,R:[[0,0,-.3,.1,1.8,2.1,11]]},tl4:{A:3.9,B:3.5,H:6,cu:[[.45,.5,1],[-.5,.5,.85],[.45,-.5,.9],[-.5,-.5,.75]],R:m2(.72,9)},tl5:{A:4.8,B:4.3,H:5.7,cu:cI,R:m2(.86,10)}};
+for(const k in S)if(k[0]==="t")S[k].tmp=1;
+const cl=(x,a,b)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t,smin=(a,b,k)=>{const h=cl(.5+.5*(b-a)/k,0,1);return mx(b,a,h)-k*h*(1-h)};
+function campo(s){const{A,B,H,R,cu,can}=s,lean=cu?0:.55;return(x,y,z)=>{const t=cl(y/H,0,1);let a,b,n,zc=0,top;
+ if(cu){a=A*(mx(.78,1,ss(0,.55,t))-.13*ss(.62,1,t));b=B*(mx(.84,1,ss(0,.4,t))-.2*ss(.5,1,t));n=2.7;const nx=x/A,nz=z/B,r=Math.max(Math.abs(nx),Math.abs(nz)),D=cu.length>3?2.5:2.7,sg=cu.length>2?.085:.12;let e=0;for(const c of cu){const v=c[2]*Math.exp(-(((nx-c[0])**2)/(cu.length>2?1:3.2)+(nz-c[1])**2)/(2*sg));e+=v**4}e=e**.25;const ri=.62*ss(.4,.78,r);e=Math.max(e,ri)+.12*Math.min(e,ri);top=H-D+D*e}
+ else{a=A*(mx(can?.72:.68,1,ss(0,.72,t))-(can?.3:.035)*ss(.7,1,t));b=B*mx(.88,1,ss(0,.16,t))*mx(1,can?.36:.2,Math.pow(ss(.12,1.02,t),.85));zc=lean*t*1.5;n=2.35;const u=x/A;top=can?H-1.9*Math.pow(Math.abs(u),1.25):H-.12-.55*Math.pow(Math.abs(u),4)-(u<0?.25*u*u:0)}
+ const u=Math.abs(x)/a,w=Math.abs(z-zc)/b,q=Math.pow(Math.pow(u,n)+Math.pow(w,n),1/n);let f=(q-1)*Math.min(a,b);const g=(y-top)*.8;const k=.7,hh=cl(.5-.5*(g-f)/k,0,1);f=mx(g,f,hh)+k*hh*(1-hh);f=Math.max(f,-y-1.2);
+ for(const r of R){const v=cl(-y/r[6],0,1),e=Math.pow(v,1.25),sc=(1-.62*v)*Math.sqrt(Math.max(.02,1-Math.pow(v,5))),rx=r[4]*sc,rz=r[5]*sc,dx=(x-mx(r[0],r[2],e))/rx,dz=(z-mx(r[1],r[3],e))/rz;let fr=(Math.sqrt(dx*dx+dz*dz)-1)*Math.min(rx,rz);fr=Math.max(fr,-y-r[6],y-1.5);f=smin(f,fr,1)}return f}}
+function malla(s){const f=campo(s),c=.46,L=Math.max(...s.R.map(r=>r[6]))+1,X=s.A+1.2,Z=s.B+1.4,nx=Math.ceil(2*X/c)+1,ny=Math.ceil((L+s.H+1.5)/c)+1,nz=Math.ceil(2*Z/c)+1,v=new Float32Array(nx*ny*nz),I=(i,j,k)=>i+nx*(j+ny*k);
+ for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)v[I(i,j,k)]=f(-X+i*c,-L+j*c,-Z+k*c);
+ const id=new Int32Array(v.length).fill(-1),pos=[],nor=[],idx=[],K=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const g=K.map(o=>v[I(i+o[0],j+o[1],k+o[2])]);let x=0,y=0,z=0,n=0;for(const[a,b]of E)if(g[a]<0!==g[b]<0){const t=g[a]/(g[a]-g[b]);x+=mx(K[a][0],K[b][0],t);y+=mx(K[a][1],K[b][1],t);z+=mx(K[a][2],K[b][2],t);n++}
+  if(!n)continue;id[I(i,j,k)]=pos.length/3;const p=[-X+(i+x/n)*c,-L+(j+y/n)*c,-Z+(k+z/n)*c],e=.12;let N=[f(p[0]+e,p[1],p[2])-f(p[0]-e,p[1],p[2]),f(p[0],p[1]+e,p[2])-f(p[0],p[1]-e,p[2]),f(p[0],p[1],p[2]+e)-f(p[0],p[1],p[2]-e)];const l=Math.hypot(...N)||1;pos.push(...p);nor.push(N[0]/l,N[1]/l,N[2]/l)}
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const a=v[I(i,j,k)]<0;[[1,0,0],[0,1,0],[0,0,1]].forEach((o,ax)=>{if(a===v[I(i+o[0],j+o[1],k+o[2])]<0)return;const g=ax===0?[[0,-1,-1],[0,0,-1],[0,0,0],[0,-1,0]]:ax===1?[[-1,0,-1],[-1,0,0],[0,0,0],[0,0,-1]]:[[-1,-1,0],[0,-1,0],[0,0,0],[-1,0,0]],r=g.map(w=>id[I(i+w[0],j+w[1],k+w[2])]);if(a)idx.push(r[0],r[1],r[2],r[0],r[2],r[3]);else idx.push(r[0],r[2],r[1],r[0],r[3],r[2])})}
+ const G=new THREE.BufferGeometry;G.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));G.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));G.setIndex(idx);return G}
+/* escena */
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.outputEncoding=THREE.sRGBEncoding;esce.prepend(ren.domElement);ren.domElement.setAttribute("aria-label","Modelo 3D de la dentadura. La vista 2D y el panel ofrecen lo mismo con teclado.");ren.domElement.setAttribute("role","img");
+const sc=new THREE.Scene,cam=new THREE.PerspectiveCamera(26,1,10,900);
+{const e=new THREE.Scene,caja=(x,y,z,w,h,d,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i*1.02)}));m.position.set(x,y,z);e.add(m)};e.background=new THREE.Color(.3,.33,.34);caja(0,12,3,9,.5,6,3.2);caja(-12,3,6,.5,8,5,1.9);caja(12,2,5,.5,8,4,1.3);caja(0,-12,3,9,.5,6,1.1);const pm=new THREE.PMREMGenerator(ren);sc.environment=pm.fromScene(e,.035).texture}
+const l1=new THREE.DirectionalLight(0xffffff,.62),l2=new THREE.DirectionalLight(0xdff3ff,.22);cam.add(l1,l2);l1.position.set(-50,70,40);l2.position.set(70,-30,30);sc.add(cam);
+let jaw=[],D=new Map,gums=[],Mo=null;const geo={},modelos=new Map;
+const VERT="varying vec3 vP;\n",FR=`varying vec3 vP;uniform float uC[5];uniform float uA,uB,uH,uAnt,uCor,uPc,uExt,uEndo,uSel,uHov,uClip,uRet,uTmp;uniform float uF[5];uniform vec4 uR[3];uniform float uL[3];
+float cara(vec3 p){if(p.y<.15)return -1.;float x=p.x/uA,z=(p.z-uAnt*.82*p.y/uH)/uB;if(uAnt>.5){if(p.y>uH*.8)return 0.;if(abs(x)>.66)return x>0.?1.:2.;return z>0.?3.:4.;}
+ if(p.y>uH*.55&&max(abs(x),abs(z))<.62)return 0.;return abs(x)>abs(z)?(x>0.?1.:2.):(z>0.?3.:4.);}
+float arr(float a[5],float i){return i<.5?a[0]:i<1.5?a[1]:i<2.5?a[2]:i<3.5?a[3]:a[4];}\n`;
+const FC=`#include <color_fragment>
+if(uClip>.5&&vP.y<-.4)discard;
+vec3 esm=mix(vec3(.80,.70,.54),vec3(.84,.79,.68),smoothstep(0.,uH*.7,vP.y));if(uAnt>.5)esm=mix(esm,vec3(.74,.76,.75),smoothstep(uH*.8,uH,vP.y)*.6);
+else{float rr=max(abs(vP.x/uA),abs(vP.z/uB));esm*=1.-.5*smoothstep(.3,2.6,uH-vP.y)*(1.-smoothstep(.55,.75,rr))*step(uH*.4,vP.y);}
+esm=mix(esm,vec3(.87,.85,.8),uTmp*.6);vec3 col=mix(vec3(.66,.49,.28),esm,smoothstep(-.7,.5,vP.y));
+vec3 azul=vec3(.03,.13,.68),rojo=vec3(.52,.02,.012);
+if(uEndo>.5&&vP.y<.4){float m=9.;for(int i=0;i<3;i++){if(uL[i]<.1)continue;float v=clamp(-vP.y/uL[i],0.,1.);float e=pow(v,1.25);vec2 c=mix(uR[i].xy,uR[i].zw,e);if(v<.93)m=min(m,abs(vP.x-c.x)+step(3.2,abs(vP.z-c.y))*4.);}col=mix(azul,col,smoothstep(.42,.55,m));}
+float k=cara(vP);float raya=smoothstep(.42,.52,abs(fract((vP.x+vP.y*.9+vP.z)*.72)-.5)*2.);
+if(uCor>.5&&vP.y>-.1){col=mix(vec3(.42,.56,.93),azul,1.-smoothstep(.9,1.2,vP.y));}
+if(uRet>.5&&vP.y>0.&&vP.y<1.5)col=mix(col,rojo,step(.35,fract(atan(vP.z,vP.x)*2.4)));
+if(uCor<.5&&uPc>.5&&vP.y>0.){float w=step(.5,fract(atan(vP.z,vP.x)*3.2));if(vP.y<1.3)col=mix(col,azul,w);}
+if(k>=0.){float s=arr(uC,k);if(s>.5&&s<1.5)col=mix(vec3(.80,.27,.21),rojo,raya);else if(s>4.5&&s<5.5)col=mix(col,rojo,smoothstep(.68,.78,abs(fract((vP.x+vP.y*.9+vP.z)*.6)-.5)*2.));else if(s>6.5&&s<7.5){float u2=abs(vP.x)>abs(vP.z)&&uAnt<.5&&k>.5?vP.z:vP.x;float zz=abs(fract(u2*.55)-.5)*1.7+vP.y+(k<.5?vP.z:0.);col=mix(rojo,col,smoothstep(.16,.26,abs(fract(zz*.42)-.5)));}else if(s>7.5&&s<8.5){vec2 g=fract(vP.xy*.8)-.5;col=mix(rojo,col,smoothstep(.24,.32,length(g)));}else if(s>8.5){float w=sin(vP.x*2.1+sin(vP.z*1.7))*sin(vP.z*2.3+vP.y);col=mix(vec3(.80,.62,.28),vec3(.42,.22,.06),smoothstep(.1,.45,w));}else if(s>5.5)col=mix(vec3(.72,.2,.15),vec3(.27,.008,.006),smoothstep(.14,.24,abs(fract((vP.x+vP.y*.9+vP.z)*.72)-.5)*2.));else if(s>1.5&&s<2.5)col=azul;else if(s>2.5&&s<3.5){vec2 g=abs(fract(vP.xz*.62)-.5);col=mix(vec3(.4,.6,.97),vec3(.75,.86,1.),smoothstep(.2,.3,length(g)));}else if(s>3.5&&s<4.5){vec2 g=fract((abs(vP.x)>abs(vP.z)?vP.zy:vP.xy)*.55)-.5;if(k<.5)g=fract(vP.xz*.55)-.5;col=mix(azul,col,smoothstep(.24,.32,length(g)));}
+ if(uSel>.5){if(arr(uF,k)>.5)col=mix(col,vec3(.02,.55,.57),arr(uC,k)>.5?.16:.55);float X=abs(vP.x/uA),Z=abs((vP.z-uAnt*.82*vP.y/uH)/uB),b;if(uAnt>.5){b=min(abs(vP.y-uH*.8),vP.y<uH*.8?abs(X-.66)*uA:9.);}else{float al=vP.y-uH*.55,rr=max(X,Z);b=al>0.?abs(rr-.62)*uA:9.;if(rr>.62||al<0.)b=min(b,abs(X-Z)*uA*.7);}float an=fwidth(vP.x)+fwidth(vP.y)+fwidth(vP.z);col=mix(vec3(.0,.16,.18),col,smoothstep(.1,.1+an,b));}}
+if(uExt>.5){float e=smoothstep(.5,.6,abs(fract((vP.x-vP.y)*.16)-.5)*2.);col=mix(col,rojo,.3+.6*e*step(0.,vP.y));}
+col+=vec3(.0,.05,.055)*uHov;
+diffuseColor.rgb=col;`;
+function material(s){const u={uC:{value:[0,0,0,0,0]},uF:{value:[0,0,0,0,0]},uA:{value:s.A},uB:{value:s.B},uH:{value:s.H},uAnt:{value:s.cu?0:1},uCor:{value:0},uPc:{value:0},uExt:{value:0},uEndo:{value:0},uSel:{value:0},uHov:{value:0},uClip:{value:0},uRet:{value:0},uTmp:{value:s.tmp?1:0},uR:{value:[0,1,2].map(i=>{const r=s.R[i]||[0,0,0,0];return new THREE.Vector4(r[0],r[1],r[2],r[3])})},uL:{value:[0,1,2].map(i=>s.R[i]?s.R[i][6]:0)}},
+ m=new THREE.MeshPhysicalMaterial({roughness:.36,clearcoat:.55,clearcoatRoughness:.2,envMapIntensity:.62});m.extensions={derivatives:true};m.onBeforeCompile=x=>{Object.assign(x.uniforms,u);x.vertexShader=VERT+x.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position;");x.fragmentShader=FR+x.fragmentShader.replace("#include <color_fragment>",FC)};m.customProgramCacheKey=()=>"diente";m.u=u;return m}
+/* arco: media elipse parametrizada por largo */
+function arco(suma,a,b){const N=800;let L=0,px=0,pz=b,t=[[0,0,b,0]];for(let i=1;i<=N;i++){const w=i/N*Math.PI/2,x=a*Math.sin(w),z=b*Math.cos(w);L+=Math.hypot(x-px,z-pz);px=x;pz=z;t.push([L,x,z])}const k=suma/L;return s=>{const g=s<0?-1:1,v=Math.abs(s)/k;let i=1;while(i<N&&t[i][0]<v)i++;const A=t[i-1],B=t[i],f=cl((v-A[0])/(B[0]-A[0]||1),0,1.6),dx=B[1]-A[1],dz=B[2]-A[2],l=Math.hypot(dx,dz);return{x:g*mx(A[1],B[1],f)*k,z:mx(A[2],B[2],f)*k,tx:g*dx/l,tz:dz/l,nx:g*-dz/l,nz:dx/l}}}
+const matI=new THREE.MeshPhysicalMaterial({color:0x5e7fc4,metalness:.75,roughness:.28,envMapIntensity:1.3});
+const matP=new THREE.MeshStandardMaterial({color:0x2f66ff,transparent:true,opacity:.45,roughness:.4});const geoI=(()=>{const p=[new THREE.Vector2(0,-11)];for(let i=0;i<=110;i++){const y=-11+i*.1,w=(y*1.05%1+1)%1,b=mx(1.35,2,cl((y+11)/3,0,1));p.push(new THREE.Vector2(b+(y<-.8?.42*Math.abs(w-.5)*2:.35),y))}p.push(new THREE.Vector2(1.5,.1),new THREE.Vector2(1.25,3.6),new THREE.Vector2(0,3.7));return new THREE.LatheGeometry(p,40)})();
+function encia(up,lista,A,bul,hf){const dir=up?-1:1,U=lista[lista.length-1],s0=lista[0].s-lista[0].e.A-1.6,s1=U.s+U.e.A+1.6,N=330,pos=[],idx=[],BS=s=>{let w=0,b=0,H=0;for(const t of lista){const g=Math.exp(-(((s-t.s)/(t.e.A*.9))**2));w+=g;b+=g*t.e.B;H+=g*t.e.H}return[b/w,H/w]};let M=0;
+ for(let i=0;i<=N;i++){const s=mx(s0,s1,i/N),p=A(s);let t=lista[0];for(const x of lista)if(Math.abs(s-x.s)/x.e.A<Math.abs(s-t.s)/t.e.A)t=x;const u=cl(Math.abs(s-t.s)/t.e.A,0,1),[b,H]=BS(s),pap=(t.e.cu?2:3.1)*(t.e.tmp?.7:1),m=.35+pap*Math.pow(u,2.3),bu=.5*Math.cos(u*Math.PI)*.8,fin=ss(0,3,s-s0)*ss(0,3,s1-s),K=[[.55,-17.5*hf],[.9,-17*hf],[1.1,-14*hf],[1.27,-9*hf],[1.25,-5],[1.17,-2.4],[1.06,m-1.5],[.95,m-.45],[.84,m],[.6,m-.15],[.3,m-.4],[0,m-.5]],sec=K.concat(K.slice(0,-1).reverse().map(q=>[-q[0],q[1]]));M=sec.length;
+  let bz=0;for(const x of bul){const v=x.z*Math.exp(-Math.pow(Math.abs(s-x.s)/(x.A*1.25),4));if(Math.abs(v)>Math.abs(bz))bz=v}const tope=mx(9,.1,ss(.4,2.6,Math.abs(bz)));
+  for(const[o,h0]of sec){const h=o*bz>0?Math.min(h0,tope-(1-Math.min(1,Math.abs(o)))*.6):h0,of=o*b*mx(.55,1,fin)+Math.sign(o)*(h<m-1&&h>-12*hf?bu:0)+(o*bz>0?bz*1.02*(h0<m-1?1:h0<m-.3?.8:h0<=m?.35:0)*ss(-17.5*hf,-11*hf,h):0),hh=mx(Math.min(h,-3),h,fin),y=dir*(hh-H);pos.push(p.x+p.nx*of,y,p.z+p.nz*of)}}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*M+j,b=i*M+(j+1)%M,c=a+M,e=b+M;up?idx.push(a,b,c,b,e,c):idx.push(a,c,b,b,c,e)}
+ for(const r of[0,N])for(let j=1;j<M-1;j++)idx.push(r*M,r*M+j,r*M+j+1);
+ const G=new THREE.BufferGeometry;G.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));G.setIndex(idx);G.computeVertexNormals();return G}
+const matE=()=>new THREE.MeshPhysicalMaterial({color:0xcf7571,roughness:.5,clearcoat:.22,clearcoatRoughness:.35,side:THREE.DoubleSide,transparent:true,opacity:1,envMapIntensity:.65});
+const matM=new THREE.MeshStandardMaterial({color:0xb9c2ca,metalness:.9,roughness:.25}),matR=new THREE.MeshStandardMaterial({color:0xc4200f,roughness:.5,emissive:0x5a0a04}),geoR=new THREE.SphereGeometry(1.7,24,18),geoM=(()=>{const g=new THREE.TorusGeometry(1,.1,12,48);g.rotateX(Math.PI/2);return g})();
+const llave=p=>(leche(p)?"t":"")+(arriba(p)?"u":"l")+d(p),forma=k=>geo[k]||(geo[k]=malla(S[k]));
+/* arma la dentadura del paciente: adulto, mixta o de leche */
+function modelo(P){const clave=JSON.stringify([P.arc,P.ex]);if(modelos.has(clave))return modelos.get(clave);
+ const m={jaw:[new THREE.Group,new THREE.Group],D:new Map,gums:[],nums:document.createElement("div"),germ:[],ex:[],k:1,hf:P.arc===LE?.86:1};
+ [0,1].forEach(j=>{const up=!j,lista=[],lados=up?[[1,-1],[2,1]]:[[4,-1],[3,1]];let suma=0;
+  for(const[c,lado]of lados){let s=0;for(const p of P.arc[c]){const e=S[llave(p)];s+=e.A;lista.push({p,s:lado*s,e,lado});s+=e.A}suma=Math.max(suma,s)}
+  if(up)m.k=suma/65.4;const A=arco(suma*1.03,up?30:28,up?48:47);lista.sort((a,b)=>a.s-b.s);
+  const pone=(p,e,s,ex)=>{const g=forma(llave(p)),ma=material(e),me=new THREE.Mesh(g,ma),gr=new THREE.Group,a=A(s),oc=new THREE.Vector3(0,up?-1:1,0),n=new THREE.Vector3(a.nx,0,a.nz),mz=new THREE.Vector3(-a.tx,0,-a.tz),ti=e.cu?(up?.03:-.06):e.tmp?.05:(up?.2:.12),y=oc.clone().addScaledVector(n,ti).normalize(),z=n.clone().addScaledVector(oc,-ti).normalize(),M=new THREE.Matrix4().makeBasis(mz,y,z);M.setPosition(a.x,up?e.H:-e.H,a.z);
+   gr.matrixAutoUpdate=false;gr.matrix.copy(M);gr.add(me);me.userData.p=p;const im=new THREE.Mesh(geoI,matI),pe=new THREE.Mesh(geoR,matR),mt=new THREE.Mesh(geoM,matM);const r=e.R[0];pe.position.set(r[2],-r[6]-.3,r[3]);mt.scale.set(e.A*1.12,4,e.B*.8);mt.position.y=e.H*.3;im.visible=pe.visible=mt.visible=false;gr.add(im,pe,mt);m.jaw[j].add(gr);
+   const la=document.createElement("span");la.className="n";la.textContent=p;m.nums.append(la);const t={me,im,pe,mt,m:ma,e,gr,j,n,la,base:M,ex};m.D.set(p,t);return t};
+  for(const t of lista)pone(t.p,t.e,t.s,null);
+  const bul=[];for(const x of P.ex){const t=lista.find(l=>l.p===x.ref);if(!t)continue;const e=S[llave(x.p)],o=pone(x.p,e,t.s,{...x,f:1,o:1});m.ex.push(o);bul.push({ref:x.ref,s:t.s,z:x.z,A:e.A})}
+  const todas=[1,2,3,4].flatMap(c=>P.arc[c]).concat(P.ex.map(x=>x.p));
+  for(const t of lista)if(leche(t.p)&&!todas.includes(suc(t.p))){const kk=llave(suc(t.p)),e=S[kk],ma=material(e);ma.u.uClip.value=1;ma.side=THREE.DoubleSide;const me=new THREE.Mesh(forma(kk),ma);me.scale.setScalar(.86);me.position.set(0,-(e.H*.86+(e.cu?3.6:4.2)),e.cu?0:-2.4);me.visible=false;m.D.get(t.p).gr.add(me);m.germ.push(me)}
+  const gu=new THREE.Mesh(new THREE.BufferGeometry,matE());gu.renderOrder=2;m.gums.push(gu);m.jaw[j].add(gu);gu.arma=act=>{const c=act.join();if(gu.c===c)return;gu.c=c;gu.geometry.dispose();gu.geometry=encia(up,lista,A,bul.filter(b=>act.includes(b.ref)),m.hf)}});
+ modelos.set(clave,m);return m}
+function usar(m){if(Mo===m)return false;if(Mo){sc.remove(...Mo.jaw);Mo.nums.remove()}Mo=m;jaw=m.jaw;D=m.D;gums=m.gums;sc.add(...jaw);document.querySelector("#nums").append(m.nums);hov=null;return true}
+/* cámara y animación */
+const VST={frente:[0,86],sup:[0,179.4],inf:[0,.6],der:[-78,84],izq:[78,84]};let hov=null;let C={th:-26,ph:78,z:1,x:0,y:0,tz:20,ab:8,ra:1,o0:1,o1:1},O={...C},vista="frente",abierta=true,suc3=true,ve={th:0,ph:0};
+const quieto=()=>document.documentElement.dataset.mov==="no"||matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tam(){const r=esce.getBoundingClientRect();if(!r.width)return;ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();suc3=true}window.medir3=tam;new ResizeObserver(tam).observe(esce);
+function ver(v,abre){vista=v;O.th=VST[v][0];O.ph=VST[v][1];O.z=1;O.x=O.y=0;O.tz=(v==="der"||v==="izq"?24:v==="frente"?22:29)*Mo.k;O.y=v==="frente"||v==="der"||v==="izq"?-2:0;O.o0=v==="inf"?0:1;O.o1=v==="sup"?0:1;O.ab=v==="sup"||v==="inf"?0:abierta?8:0;ui();suc3=true}
+function ui(){$$("#vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===vista));$("#boca").setAttribute("aria-pressed",abierta);$("#boca").textContent=abierta?"Boca abierta":"Boca cerrada";$("#raices").setAttribute("aria-pressed",O.ra<1);const l=vista==="der"||vista==="izq";$("#li").style.display=$("#ld").style.display=l?"none":""}
+$("#vistas").onclick=e=>{if(e.target.dataset.v)ver(e.target.dataset.v)};$("#raices").onclick=()=>{O.ra=O.ra<1?1:.2;ui();suc3=true};$("#boca").onclick=()=>{abierta=!abierta;if(vista==="sup"||vista==="inf")ver("frente");else{O.ab=abierta?8:0;ui()}suc3=true};
+$("#cerca").onclick=()=>{const t=D.get(sel);if(!t)return;const m=t.gr.matrix.elements,an=Math.atan2(t.n.x,t.n.z)*180/Math.PI;O.o0=O.o1=1;abierta=true;O.ab=14;O.th=an;O.ph=t.j?52:128;O.z=.42;O.x=m[12];O.y=m[13]*.55+(t.j?-14:14);O.tz=m[14];vista="";ui();suc3=true};
+const v3=new THREE.Vector3;
+function cuadro(){requestAnimationFrame(cuadro);if(!esce.offsetParent)return;const k=quieto()?1:.14;let mov=0;if(!arr){O.th+=ve.th;O.ph=cl(O.ph+ve.ph,.6,179.4);ve.th*=.9;ve.ph*=.9;if(Math.abs(ve.th)+Math.abs(ve.ph)<.02)ve.th=ve.ph=0}
+ for(const t of Mo.ex){const x=t.ex.o-t.ex.f;if(Math.abs(x)>.002){t.ex.f+=x*(quieto()?1:.055);mov=1}else t.ex.f=t.ex.o;t.gr.matrix.copy(t.base).multiply(new THREE.Matrix4().makeTranslation(0,-t.ex.sub*t.ex.f,t.ex.z*t.ex.f));t.gr.matrixWorldNeedsUpdate=true;t.m.u.uClip.value=t.ex.f>.05&&C.ra>.6?1:0}
+ for(const g of Mo.germ)g.visible=C.ra<.6;
+ for(const q in C){const x=O[q]-C[q];if(Math.abs(x)>.002){C[q]+=x*k;mov=1}else C[q]=O[q]}if(!mov&&!suc3)return;suc3=false;
+ jaw[0].position.y=C.ab;jaw[1].position.y=-C.ab;const f=Math.tan(13*Math.PI/180),dist=Math.max((43*(vista==="sup"||vista==="inf"?Math.max(Mo.k*.86,.5):Mo.hf)+C.ab*.6)/f,46*Mo.k/(f*cam.aspect))*C.z+18*Mo.k,a=C.th*Math.PI/180,b=C.ph*Math.PI/180;cam.position.set(C.x+dist*Math.sin(b)*Math.sin(a),C.y+dist*Math.cos(b),C.tz+dist*Math.sin(b)*Math.cos(a));cam.lookAt(C.x,C.y,C.tz);
+ [C.o0,C.o1].forEach((o,j)=>{jaw[j].visible=o>.03;const g=gums[j].material;g.opacity=C.ra*o;g.depthWrite=g.opacity>.9});for(const t of D.values()){const o=(t.oculto?0:t.gh?.16:1)*(t.j?C.o1:C.o0);t.me.visible=o>.01;t.m.opacity=o;t.m.transparent=o<.99;t.m.depthWrite=o>.5}
+ cam.updateMatrixWorld();ren.render(sc,cam);const w=esce.clientWidth,hh=esce.clientHeight,oc=C.ph>150||C.ph<30;
+ for(const[p,t]of D){(t.ex&&t.ex.f>.4?v3.set(oc?-2:0,oc?1:t.e.H+2.4,t.ex.z<0?(oc?-t.e.B-3.2:0):t.e.B+(oc?5.5:1)):v3.set(0,oc?1:-3.4,t.e.B*1.27+(oc?3.2:1))).applyMatrix4(t.gr.matrix);v3.y+=jaw[t.j].position.y;const cx=cam.position.x-v3.x,cz=cam.position.z-v3.z,l=Math.hypot(cx,cz)||1,fr=oc||(cx*t.n.x+cz*t.n.z)/l>.12;v3.project(cam);const s=t.la.style,o=(t.j?C.o1:C.o0)>.6&&fr&&!t.oculto;s.opacity=o?1:0;if(o)s.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*hh}px) translate(-50%,-50%)`;t.la.classList.toggle("sel",p===sel)}}
+/* puntero */
+const ray=new THREE.Raycaster,pt=new THREE.Vector2,cv=ren.domElement;let arr=null,ptr=new Map,pin=0;
+const CA=["O","M","D","V","L"];function cara(p,e){if(p.y<.15)return null;const an=!e.cu,x=p.x/e.A,z=(p.z-(an?.82*p.y/e.H:0))/e.B;if(an){if(p.y>e.H*.8)return"O";if(Math.abs(x)>.66)return x>0?"M":"D";return z>0?"V":"L"}if(p.y>e.H*.55&&Math.max(Math.abs(x),Math.abs(z))<.62)return"O";return Math.abs(x)>Math.abs(z)?(x>0?"M":"D"):(z>0?"V":"L")}
+function toca(e){const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(pt,cam);const L=[...D.values()].filter(t=>jaw[t.j].visible&&!t.oculto).map(t=>t.me).concat(C.ra>.9?gums.filter((g,j)=>jaw[j].visible):[]),h=ray.intersectObjects(L)[0];if(!h||!h.object.userData.p)return null;const p=h.object.userData.p;return{p,c:cara(h.object.worldToLocal(h.point.clone()),D.get(p).e)}}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);arr={x:e.clientX,y:e.clientY,m:0};ve={th:0,ph:0};pin=0};
+let ul=0;cv.onpointermove=e=>{if(ptr.has(e.pointerId)){const a=ptr.get(e.pointerId),dx=e.clientX-a[0],dy=e.clientY-a[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2){const[p,q]=[...ptr.values()],n=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pin)O.z=cl(O.z*pin/n,.32,1.5);pin=n;arr.m=99}else{arr.m+=Math.abs(dx)+Math.abs(dy);if(arr.m>5){O.th-=dx*.38;O.ph=cl(O.ph-dy*.38,.6,179.4);ve={th:-dx*.1,ph:-dy*.1};if(vista){vista="";ui()}}}suc3=true;return}
+ if(performance.now()-ul<45)return;ul=performance.now();const t=toca(e),n=t&&t.p;tip.textContent=t?`${t.p}, ${nombre(t.p).toLowerCase()}${t.c?" · cara "+rotC(t.p,t.c)[1].toLowerCase():" · raíz"}`:AY;if(n!==hov){if(hov)D.get(hov).m.u.uHov.value=0;hov=n;if(n)D.get(n).m.u.uHov.value=1;cv.style.cursor=n?"pointer":"";suc3=true}};
+const AY="Arrastre para girar · clic en un diente para elegirlo",fin=e=>{const cl=arr&&arr.m<=5&&e.type==="pointerup";ptr.delete(e.pointerId);if(!ptr.size)arr=null;if(cl){const t=toca(e);if(t)elegir(t.p,t.c)}};cv.onpointerup=fin;cv.onpointercancel=fin;
+cv.addEventListener("wheel",e=>{e.preventDefault();O.z=cl(O.z*Math.exp(e.deltaY*.0011),.32,1.5);suc3=true},{passive:false});
+window.pintar3=()=>{const nuevo=usar(modelo(P)),a=vis();if(nuevo){ver(vista||"frente");if(vista==="frente"){O.th=-24;O.ph=80}Object.assign(C,O)}for(const[p,t]of D){const e=estado(p,a),u=t.m.u;u.uC.value=CA.map(c=>e.c[c]);u.uF.value=CA.map(c=>p===sel&&cSel.includes(c)?1:0);u.uSel.value=p===sel?1:0;u.uCor.value=e.corona?1:0;u.uPc.value=e.pc?1:0;u.uExt.value=e.ext?1:0;u.uEndo.value=e.endo?1:0;if(!t.ex)u.uClip.value=e.imp?1:0;u.uRet.value=e.ret?1:0;t.pe.visible=e.peri;t.mt.visible=e.man||e.pm;t.mt.material=e.man?matM:matP;t.im.visible=e.imp||e.pi;t.im.material=e.imp?matI:matP;t.oculto=e.aus&&P.ex.some(x=>x.ref===p);t.gh=(e.aus&&!e.imp)||(e.imp&&!e.corona)}for(const t of Mo.ex){t.ex.o=hay(t.ex.ref,"ausente",a)?0:1;if(nuevo)t.ex.f=t.ex.o}const act=Mo.ex.filter(t=>t.ex.o).map(t=>t.ex.ref);gums.forEach(g=>g.arma(act));suc3=true};
+window.verCaso=v=>{ver(v)};
+tip.textContent=AY;pintar3();tam();cuadro();window.__v=(v)=>{ver(v);Object.assign(C,O);suc3=true};window.__O=O;window.__C=C})();
+</script>
+</body>
+</html>
