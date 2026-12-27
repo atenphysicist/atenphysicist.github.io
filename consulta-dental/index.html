@@ -260,7 +260,7 @@ $("#tabs").onclick=e=>{if(e.target.dataset.b){tab=e.target.dataset.b;pintar()}};
 $("#deshacer").onclick=()=>{const u=pila.pop();if(u){[u[0].hz,u[0].pl,u[0].at]=JSON.parse(u[1]);P=u[0];pintar();aviso("Último cambio deshecho")}};
 let tA;function aviso(t){$("#av").textContent=t;$("#av").classList.add("on");clearTimeout(tA);tA=setTimeout(()=>$("#av").classList.remove("on"),2600)}
 const pr=(s,k,v)=>$$(s+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[k]===v));
-function pintar(){$("#fn").textContent=P.n;$("#fd").textContent=P.e+" · Ficha "+(PAC.indexOf(P)+1)+" · "+(P.nino?"Niños":"Adultos")+" · Paciente DEMO";$("#fa").innerHTML=P.al?`<div class="alerta"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4M12 16.500v.1"/></svg>${P.al}</div>`:'<p class="s">Sin alertas registradas</p>';
+function pintar(){if(window.sin3D)modo="2";$("#fn").textContent=P.n;$("#fd").textContent=P.e+" · Ficha "+(PAC.indexOf(P)+1)+" · "+(P.nino?"Niños":"Adultos")+" · Paciente DEMO";$("#fa").innerHTML=P.al?`<div class="alerta"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4M12 16.500v.1"/></svg>${P.al}</div>`:'<p class="s">Sin alertas registradas</p>';
  TAB.forEach(t=>$("#p-"+t[0]).hidden=t[0]!==tab);pr("#tabs","b",tab);pr("#modo","m",modo);pr("#mom","t",momento);$("#caja3").hidden=modo!=="3";$("#caja3").style.display=modo==="3"?"":"none";$("#caja2").hidden=modo!=="2";$("#deshacer").disabled=!pila.length;
  $("#hacer").innerHTML=PAC.filter(x=>x.pl.some(i=>!i.hecho)).map(x=>`<li><button class="f" data-i="${PAC.indexOf(x)}"><span class="g"><b>${x.n}</b><span class="s">${x.pl.filter(i=>!i.hecho).length} por hacer en su plan</span></span></button></li>`).join("");
  leyenda();$("#notaN").hidden=!P.nino||modo!=="3";panel();plan();dibujar2();window.pintar3&&pintar3()}
@@ -275,7 +275,7 @@ gusto();ruta();pintar();
 /* ---------- Odontograma 3D: dientes generados con campos de distancia (diseño propio) ---------- */
 (()=>{"use strict";
 const esce=document.querySelector("#esc"),tip=document.querySelector("#tip");let ren;
-try{if(!window.THREE)throw 0;ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{tip.textContent="Este equipo no pudo abrir el modelo 3D. Use la vista 2D.";modo="2";pintar();return}
+try{if(!window.THREE)throw 0;ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{tip.textContent="Este equipo no pudo abrir el modelo 3D. Use la vista 2D.";window.sin3D=true;pintar();return}
 /* medidas en mm: A y B mitad del ancho y del fondo; H corona; roots: x0,z0,x1,z1,rx,rz,largo */
 const m3=(k=1,L=12.5)=>[[2.3,2.6,3.2,3.9,2,2.1,L],[-2.2,2.6,-2.9,3.6,1.8,2,L*.95],[.2,-2.5,.3,-4.6,2.4,2.1,L*1.03]].map(r=>r.map((v,i)=>i<6?v*k:v)),m2=(k=1,L=14)=>[[2.6,0,3.2,0,1.8,3.5,L],[-2.5,0,-3.3,0,1.75,3.2,L*.94]].map(r=>r.map((v,i)=>i<6?v*k:v));
 const cS=[[.5,.52,1],[-.46,.52,.94],[.44,-.5,1],[-.5,-.54,.74]],cI=[[.56,.52,1],[-.06,.56,.96],[-.62,.4,.8],[.5,-.52,1],[-.42,-.54,.94]];
