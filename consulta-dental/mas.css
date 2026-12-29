@@ -1,0 +1,36 @@
+/* Módulos: teclado, encías, plan por etapas, modo paciente y radiografías */
+h1,h2,h3{letter-spacing:-.015em}h1{font-weight:650}
+.t{border-color:transparent;box-shadow:0 1px 2px #10282c0f,0 4px 18px #10282c0a}
+aside{border-right-color:transparent;box-shadow:1px 0 0 var(--linea)}
+#abreK{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 10px 0 12px;border:1px solid var(--linea);border-radius:11px;background:var(--fondo);color:var(--suave);font-size:15px;text-align:left;margin-top:-6px}#abreK:hover{border-color:var(--ctl)}#abreK span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#abreK svg{width:18px;height:18px}
+kbd{font:600 12px var(--f);border:1px solid var(--linea);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--sup);color:var(--suave);white-space:nowrap}
+@media(max-width:1280px){#abreK{justify-content:center;padding:0}#abreK span,#abreK kbd{display:none}}
+@media(max-width:860px){#abreK{position:absolute;right:62px;top:10px;width:46px;height:46px;margin:0;border:0;background:none}}
+.mot{color:var(--suave);font-size:16px;text-align:right}@media(max-width:560px){.mot{display:none}}
+#p-ate .lista p.s{max-width:75ch;margin-top:3px;font-size:16.5px;line-height:1.55}
+.lado{color:#48626a}[data-tema=noche] .lado{color:var(--suave)}
+
+/* teclado */
+dialog{border:0;border-radius:18px;background:var(--sup);color:var(--tinta);box-shadow:0 24px 80px #08202455;padding:0;max-width:calc(100vw - 24px)}dialog::backdrop{background:#0a1d2166}
+#dk{width:620px;margin-top:12vh}#dk input{width:100%;border:0;background:none;font-size:21px;padding:20px 22px;outline:0}#dk .r{border-top:1px solid var(--linea);padding:8px;max-height:46vh;overflow:auto}#dk .r button{width:100%;display:flex;gap:12px;align-items:center;min-height:50px;border:0;background:none;border-radius:10px;padding:6px 14px;text-align:left}#dk .r button:hover,#dk .r button.on{background:var(--ac2)}#dk .r button b{font-weight:600}#dk .r button span{margin-left:auto;color:var(--suave);font-size:15px}
+#dk .ay{padding:12px 22px 18px;color:var(--suave);font-size:15px;line-height:1.9;border-top:1px solid var(--linea)}#dk code{white-space:nowrap;font:600 14.5px var(--f);background:var(--tenue);border-radius:6px;padding:3px 8px;color:var(--tinta)}
+#dx{width:min(440px,94vw);background:#0b1013;color:#dfe8ea;padding:18px}#dx img{width:100%;display:block;border-radius:8px}#dx .fila{margin-bottom:12px}#dx p{color:#9fb0b4;font-size:15px;margin-top:10px}#dx .cerrar{color:#fff;margin:0}#dx .cerrar:hover{background:#ffffff1c}
+
+/* plan */
+.fase{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 16px}.fase>i{display:grid;justify-items:center;grid-template-rows:34px 1fr;font-style:normal}.fase>i b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ac);color:var(--ac);font-size:16px}.fase.fin>i b{background:var(--ac);color:var(--sup)}.fase>i::after{content:"";width:2px;background:var(--linea);height:100%}.fase:last-of-type>i::after{display:none}
+.fase h3{font-size:19px;line-height:34px}.fase>div{padding-bottom:26px}.fase .it{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--linea)}.fase .it .g{flex:1 1 220px}.fase .it b{font-weight:600;display:block}.pp{color:var(--suave);font-size:15.5px}.ok{color:var(--ac);font-weight:600;display:flex;gap:6px;align-items:center;font-size:15.5px}.ok svg{width:18px;height:18px}
+.tot{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:2px solid var(--tinta);padding-top:14px;flex-wrap:wrap}
+
+/* encías */
+.enc{display:grid;gap:18px;min-width:0}.res{display:flex;gap:10px 40px;flex-wrap:wrap;align-items:flex-end}.res div b{display:block;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.res div span{color:var(--suave);font-size:15px}.res .b{margin-left:auto}
+.pg{overflow-x:auto;padding-bottom:6px}.pgi{width:1010px;margin:auto}.pgi svg{display:block;width:912px;margin-left:92px}.pf{display:flex;align-items:center;height:27px}.pf>em{width:92px;font-style:normal;font-size:14px;color:var(--suave);flex:none}.pf button{width:19px;height:25px;border:0;background:none;padding:0;font-size:14.5px;font-variant-numeric:tabular-nums;border-radius:5px;position:relative;flex:none}.pf button:nth-of-type(3n){border-right:1px solid var(--linea);border-radius:5px 0 0 5px}.pf button:hover{background:var(--ac2)}.pf button:focus{outline:2px solid var(--ac);outline-offset:-1px;background:var(--ac2);z-index:1}.pf .m{color:#a15c00;font-weight:700}.pf .g{color:#a3180d;background:#fbdeda;font-weight:700}.pf .sg::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#d12b1b;top:0;right:1px}[data-tema=noche] .pf .g{color:#ffb4aa;background:#4a211d}.pf .au{width:57px;text-align:center;color:var(--ctl);flex:none;font-size:13px}.pn{display:flex;margin-left:92px}.pn span{width:57px;text-align:center;font-weight:650;font-size:14.5px;flex:none}[data-tema=noche] .pf .m{color:#ffc56b}
+.ayp{color:var(--suave);font-size:15px}
+
+/* modo paciente */
+body.pac{overflow:hidden}body.pac #app{grid-template-columns:minmax(0,1fr)}body.pac aside,body.pac .barra,body.pac .ley,body.pac .a1,body.pac .a2,body.pac .a3,body.pac #fd,body.pac #fa,body.pac #verPac,body.pac #deshacer,body.pac #tip,body.pac .lado,body.pac .n:not(.sel){display:none}
+body.pac main{padding:18px clamp(16px,3vw,44px)}body.pac #v-ficha.ve{max-width:none}body.pac .odo{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:28px}body.pac .visor{height:calc(100dvh - 104px);min-height:0}body.pac #panel{max-height:calc(100dvh - 104px);background:none;box-shadow:none;border:0;padding:4px;align-content:center;height:calc(100dvh - 104px)}body.pac .cab h1{font-size:22px}
+.pc h2{font-size:clamp(28px,3vw,42px);line-height:1.12;font-weight:600;text-wrap:balance}.pc p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;margin-top:14px;color:var(--suave);max-width:36ch}.pc .seg{margin-top:26px}.pc .seg button{min-height:50px;padding:0 22px;font-size:18px}.pc .nav{display:flex;gap:10px;align-items:center;margin-top:34px}.pc .nav .b{min-height:52px;padding:0 22px;font-size:18px}.pc .pt{display:flex;gap:7px;margin:0 6px}.pc .pt i{width:9px;height:9px;border-radius:50%;background:var(--linea)}.pc .pt i.on{background:var(--ac)}.salir{position:fixed;top:14px;right:18px;z-index:9}
+@media(max-width:860px){body.pac{overflow:auto}body.pac .odo{grid-template-columns:minmax(0,1fr)}body.pac .visor{height:46vh}body.pac #panel{height:auto;max-height:none}body.pac nav{display:none}.pc{min-width:0}.pc .pt{display:none}.pc .nav .b{flex:1;padding:0 12px}.pc p{max-width:none}body.pac #panel{padding:4px 0 24px;overflow:visible}}
+
+/* radiografías */
+.rxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:14px;background:#0b1013;border-radius:18px;padding:18px}.rxs button{border:0;background:none;padding:0;color:#dfe8ea;text-align:left;font-size:15px;border-radius:8px}.rxs img{width:100%;aspect-ratio:4/5;display:block;border-radius:8px;margin-bottom:6px;background:#1a2226}.rxs button:hover img{filter:brightness(1.15)}.rxs h2,.rxs p{grid-column:1/-1;color:#eef4f5}.rxs p{color:#9fb0b4;font-size:15px;margin-top:-10px}
