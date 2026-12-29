@@ -37,7 +37,7 @@ function zona(s,k,x,y,z,R,su,cer){const a=x/s.A,b=(z-(s.cu?0:.82*y/s.H))/s.B,h=y
  if(k<3)return Math.hypot(b/.85,(h-.52)/(s.cu?.42:.3))/R+Math.max(0,.6-(k===1?a:-a))*3.2;
  return Math.hypot(a/1.05,(h-(cer?.2:.36))/(cer?.2:.34))/R+Math.max(0,.3-(k===3?b:-b))*4}
 /* q: C código por cara, M material por cara, F caras elegidas, cor, endo, fr, ret, ext, pc, clin, sem */
-function pinta(k,q){const s=S[k],{A,B,H}=s,det=q.endo||q.fr||q.C.some(c=>c&&c!==4)||(q.clin&&(q.ext||q.ret)),m=malla(k,det?.38:.66,q.fr),n=m.pos.length/3,col=new Uint8Array(n*3),pos=m.pos.slice();let nor=m.nor,mov=false;const c=[0,0,0],mz=(r,g,b,t)=>{c[0]+=(r-c[0])*t;c[1]+=(g-c[1])*t;c[2]+=(b-c[2])*t},por=t=>{c[0]*=t;c[1]*=t;c[2]*=t},sm=q.sem||0;
+function pinta(k,q){const s=S[k],{A,B,H}=s,det=q.endo||q.fr||q.C.some(c=>c&&c!==4)||(q.clin&&(q.ext||q.ret)),m=malla(k,q.hd?(det?.3:.44):det?.38:.66,q.fr),n=m.pos.length/3,col=new Uint8Array(n*3),pos=m.pos.slice();let nor=m.nor,mov=false;const c=[0,0,0],mz=(r,g,b,t)=>{c[0]+=(r-c[0])*t;c[1]+=(g-c[1])*t;c[2]+=(b-c[2])*t},por=t=>{c[0]*=t;c[1]*=t;c[2]*=t},sm=q.sem||0;
  for(let i=0;i<n;i++){const x=m.pos[i*3],y=m.pos[i*3+1],z=m.pos[i*3+2],px=x+sm*7.3,py=y+sm*3.1,pz=z+sm*5.7,rr=Math.max(Math.abs(x/A),Math.abs(z/B)),su=s.cu&&y>H*.4?ss(.55,2.3,H-y)*(1-ss(.5,.72,rr)):0;let hun=0;
   c[0]=.82;c[1]=.72;c[2]=.55;mz(.90,.86,.76,ss(0,H*.7,y));if(!s.cu)mz(.74,.78,.80,ss(H*.78,H,y)*.6);por(.97+.06*ns(px*1.6,py*.5,pz*1.6));por(1-.40*su);if(!s.tmp)mz(.42,.27,.13,ss(.72,1,su)*.38);else mz(.92,.91,.88,.6);
   {const t=1-ss(-.7,.35,y),h=.92+.16*ns(px*2,py*.6,pz*2);mz(.66*h,.48*h,.28*h,t)}

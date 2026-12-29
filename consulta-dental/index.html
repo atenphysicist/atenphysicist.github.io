@@ -38,7 +38,7 @@ main{padding:24px clamp(16px,2.6vw,36px) 40px;min-width:0}main>section{display:n
 @keyframes en{from{opacity:.3;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="mas.css?v=5">
+<link rel="stylesheet" href="mas.css?v=6">
 </head>
 <body>
 <div id="app">
@@ -124,7 +124,7 @@ details.ley{font-size:15px}details.ley summary{cursor:pointer;font-weight:600;co
 <div id="caja2" hidden><div id="o2"></div></div>
 <div class="fl a1"><div class="seg" id="modo" role="group" aria-label="Tipo de odontograma"><button data-m="3">3D</button><button data-m="2">2D</button></div></div></div>
 <div class="t pila" id="panel"></div></div>
-<details class="ley"><summary>Qué significa cada símbolo</summary><div class="leyenda" id="ley"></div></details></div>
+<div class="pie3"><details class="ley"><summary>Qué significa cada símbolo</summary><div class="leyenda" id="ley"></div></details><div class="cal" role="group" aria-label="Calidad del 3D"><span class="s">Calidad del 3D</span><div class="seg" data-k="cal"><button data-o="liviana">Liviana</button><button data-o="normal">Normal</button></div></div></div></div>
 <div id="p-enc" hidden></div><div id="p-plan" class="pila" hidden></div><div id="p-ate" class="pila" hidden></div>
 <div id="p-arch" class="pila" hidden><label class="drop" id="drop"><svg class="i" style="width:34px;height:34px" viewBox="0 0 24 24"><path d="M12 16V5M7.500 9.500 12 5l4.500 4.500M5 15v4h14v-4"/></svg><b>Arrastre radiografías, fotos o documentos</b><span class="s">También puede hacer clic para elegirlos. Esta demo solo los muestra: no los sube ni los guarda.</span><input type="file" id="arch" multiple accept="image/png,image/jpeg,application/pdf" style="position:absolute;opacity:0;width:1px;height:1px"></label><div class="arch" id="archs"></div></div>
 </section>
@@ -140,7 +140,8 @@ details.ley{font-size:15px}details.ley summary{cursor:pointer;font-weight:600;co
 <div><h3>Color</h3><div class="col" data-k="acento"><button data-o="agua" aria-label="Agua" style="background:#0b7a83"></button><button data-o="lavanda" aria-label="Lavanda" style="background:#6a4bb5"></button><button data-o="menta" aria-label="Menta" style="background:#1b7a4b"></button><button data-o="frambuesa" aria-label="Frambuesa" style="background:#a8326b"></button></div></div>
 <div><h3>Fondo</h3><div class="seg" data-k="tema" style="margin-top:8px"><button data-o="claro">Claro</button><button data-o="noche">Noche</button></div></div>
 <div><h3>Espacio entre elementos</h3><div class="seg" data-k="densidad" style="margin-top:8px"><button data-o="comoda">Cómodo</button><button data-o="compacta">Compacto</button></div></div>
-<div><h3>Animaciones</h3><div class="seg" data-k="mov" style="margin-top:8px"><button data-o="si">Activadas</button><button data-o="no">Desactivadas</button></div></div></div>
+<div><h3>Animaciones</h3><div class="seg" data-k="mov" style="margin-top:8px"><button data-o="si">Activadas</button><button data-o="no">Desactivadas</button></div></div>
+<div><h3>Calidad del 3D</h3><div class="seg" data-k="cal" style="margin-top:8px"><button data-o="liviana">Liviana</button><button data-o="normal">Normal</button></div><p class="s" style="margin-top:8px">Liviana gasta menos y sirve para equipos modestos. Normal se ve más nítida.</p></div></div>
 <div id="av" role="status"></div>
 
 <script src="three.min.js?v=128"></script>
@@ -288,14 +289,14 @@ function pintar(){if(window.sin3D)modo="2";if(P.nino&&tab==="enc")tab="odo";$("[
  TAB.forEach(t=>$("#p-"+t[0]).hidden=t[0]!==tab);pr("#tabs","b",tab);pr("#modo","m",modo);pr("#mom","t",momento);$("#caja3").hidden=modo!=="3";$("#caja2").hidden=modo!=="2";$("#deshacer").disabled=!pila.length;
  if(window.encias&&tab==="enc")encias();if(window.radios&&tab==="arch")radios();leyenda();$("#mom").hidden=tab!=="odo";panel();plan();dibujar2();window.pintar3&&pintar3()}
 /* ---------- Personalizar ---------- */
-let G={acento:"agua",tema:"claro",densidad:"comoda",mov:"si",nom:"Consulta DEMO"};try{Object.assign(G,JSON.parse(localStorage.getItem("demo-dental")||"{}"))}catch{}
-function gusto(){for(const k of["acento","tema","densidad","mov"]){document.documentElement.dataset[k]=G[k];$$(`[data-k=${k}] button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===G[k]))}$$("[data-consulta]").forEach(x=>x.textContent=G.nom||"Consulta DEMO");try{localStorage.setItem("demo-dental",JSON.stringify(G))}catch{}}
+let G={acento:"agua",tema:"claro",densidad:"comoda",mov:"si",cal:"",nom:"Consulta DEMO"};try{Object.assign(G,JSON.parse(localStorage.getItem("demo-dental")||"{}"))}catch{}
+function gusto(){for(const k of["acento","tema","densidad","mov"]){document.documentElement.dataset[k]=G[k];$$(`[data-k=${k}] button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===G[k]))}$$("[data-consulta]").forEach(x=>x.textContent=G.nom||"Consulta DEMO");window.calidad3&&calidad3();try{localStorage.setItem("demo-dental",JSON.stringify(G))}catch{}}
 $("#nomc").value=G.nom;$("#nomc").oninput=e=>{G.nom=e.target.value.trim();gusto()};$$("[data-k] button").forEach(b=>b.onclick=()=>{G[b.parentNode.dataset.k]=b.dataset.o;gusto()});
 $("#abrirP").onclick=()=>{$("#per").hidden=false;$("#cerrarP").focus()};const cP=()=>{$("#per").hidden=true;$("#abrirP").focus()};$("#cerrarP").onclick=cP;$("#per").onkeydown=e=>{if(e.key==="Escape")cP()};
 gusto();ruta();pintar();
 </script>
-<script src="dientes.js?v=5"></script>
-<script src="boca3d.js?v=5"></script>
-<script src="mas.js?v=5"></script>
+<script src="dientes.js?v=6"></script>
+<script src="boca3d.js?v=6"></script>
+<script src="mas.js?v=6"></script>
 </body>
 </html>
