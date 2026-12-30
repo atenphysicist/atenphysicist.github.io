@@ -38,7 +38,7 @@ main{padding:24px clamp(16px,2.6vw,36px) 40px;min-width:0}main>section{display:n
 @keyframes en{from{opacity:.3;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="mas.css?v=6">
+<link rel="stylesheet" href="mas.css?v=7">
 </head>
 <body>
 <div id="app">
@@ -55,7 +55,7 @@ nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--sup);border-top:1p
 <div class="marca"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--ac)"/><g fill="var(--sup)"><circle cx="8.0" cy="30.0" r="3.3"/><circle cx="9.2" cy="21.3" r="3"/><circle cx="12.5" cy="14.4" r="2.5"/><circle cx="17.3" cy="10.5" r="2.2"/><circle cx="22.7" cy="10.5" r="2.2"/><circle cx="27.5" cy="14.4" r="2.5"/><circle cx="30.8" cy="21.3" r="3"/><circle cx="32.0" cy="30.0" r="3.3"/></g></svg><div><b data-consulta>Consulta DEMO</b><span>Odontología</span></div></div>
 <button id="abreK" title="Buscar pacientes o registrar con el teclado"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
 <nav aria-label="Principal">
-<a href="#inicio"><svg class="i" viewBox="0 0 24 24"><path d="M4 10.500 12 4l8 6.500V20h-5.500v-5h-5v5H4z"/></svg>Inicio</a>
+<a href="#agenda"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg>Agenda</a>
 <a href="#adultos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.700"/><path d="M4.500 20.500c0-4 3.300-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/></svg>Adultos</a>
 <a href="#ninos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9 10v.1M15 10v.1M8.500 14c1 1.600 2.200 2.300 3.500 2.300s2.500-.7 3.500-2.300M12 3.500c-1.500 1-1.200 2.700.3 2.800"/></svg>Niños</a>
 <a href="#ficha"><svg class="i" viewBox="0 0 24 24"><path d="M8 4C5 4 4.500 7 5 10c.4 2 1 3 1.300 5 .3 2.500.7 5 1.900 5 1.800 0 1.300-5 3.800-5s2 5 3.800 5c1.200 0 1.600-2.500 1.900-5 .3-2 .9-3 1.300-5 .5-3 0-6-3-6-1.700 0-2.500 1-4 1s-2.300-1-4-1z"/></svg>Ficha</a>
@@ -65,18 +65,13 @@ nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--sup);border-top:1p
 <main>
 
 <style>
-#v-inicio{max-width:820px}.hola{display:grid;gap:18px;padding:10px 0 6px}#v-adultos,#v-ninos{max-width:980px}
+.hola{display:grid;gap:18px;padding:10px 0 6px}#v-adultos,#v-ninos{max-width:980px}
 .busca{display:flex;align-items:center;gap:10px;background:var(--sup);border:1px solid var(--ctl);border-radius:14px;padding:0 15px;max-width:560px}.busca input{border:0;background:none;min-height:52px;width:100%;outline:0}.busca:focus-within{outline:3px solid var(--ac)}
 .dos{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:1020px){.dos{grid-template-columns:minmax(0,1fr)}}
 .lista{list-style:none;margin:10px 0 0;padding:0}.lista>li{border-top:1px solid var(--linea)}.lista button.f{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:0;background:none;padding:var(--esp) 6px;border-radius:10px}.lista button.f:hover{background:var(--tenue)}.lista .g{flex:1;min-width:0}.lista .g b{display:block;font-weight:650}
 .hora{font-variant-numeric:tabular-nums;font-weight:700;width:52px}.av{width:42px;height:42px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
 </style>
-<section id="v-inicio">
-<div class="hola"><div><h1>¿Con quién empezamos?</h1><p class="s" id="hoy"></p></div>
-<label class="busca"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="q" placeholder="Buscar paciente por nombre" aria-label="Buscar paciente por nombre" autocomplete="off"></label><ul class="lista" id="res" aria-live="polite" style="margin:-8px 0 0;max-width:560px"></ul></div>
-<div class="t"><h2>Citas de hoy</h2><ul class="lista" id="citas"></ul></div>
-<p class="s">Demostración con pacientes ficticios. Nada de lo que haga queda guardado.</p>
-</section>
+<section id="v-agenda"></section>
 <style>.caso{background:var(--ac2);border-radius:20px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.caso div{flex:1 1 320px;max-width:70ch}.gu{border-top:1px solid var(--linea)}.gu details{border-bottom:1px solid var(--linea)}.gu summary{min-height:58px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:650;list-style:none}.gu summary::-webkit-details-marker{display:none}.gu summary span{margin-left:auto;color:var(--suave);font-weight:500;font-size:15px}.gu summary::after{content:"";width:9px;height:9px;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--mov)}.gu details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.gu details dl{padding-bottom:14px}.gu dl{margin:8px 0 0}.gu dl>div{border-top:1px solid var(--linea);padding:var(--esp) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 16px}.gu dt{font-weight:650}.gu dd{margin:0;color:var(--suave);font-size:16px}@media(max-width:520px){.gu dl>div{grid-template-columns:1fr}}</style>
 <section id="v-adultos"></section><section id="v-ninos"></section>
 
@@ -162,7 +157,7 @@ const GR={ini:["Inicial","ICDAS 1 y 2"],mod:["Moderada","ICDAS 3 y 4"],ext:["Ext
 const MAT={res:["Resina","de resina"],ama:["Amalgama","de amalgama"],ion:["Ionómero","de ionómero"],cer:["Cerámica","de cerámica"],ace:["Acero","de acero"]};
 const nomH=x=>x.t!=="caries"?nomT(x.t,x.p)+(x.m&&MAT[x.m]?" "+MAT[x.m][1]:""):"Caries"+[x.sec?"secundaria":"",x.g?GR[x.g][0].toLowerCase():"",x.act||""].filter(Boolean).map((v,i)=>(i?", ":" ")+v).join("");
 /* tratamientos: nombre, efecto en el dibujo, si va por cara */
-const TR={BF:["Barniz de flúor","",1],FDP:["Fluoruro diamino de plata","",1],SEL:["Sellante","sellante",1],RES:["Restauración de resina","restauracion",1,"res"],IVI:["Restauración de ionómero","restauracion",1,"ion"],COR:["Corona","corona",0,"cer"],CAC:["Corona de acero","corona",0,"ace"],END:["Tratamiento de conducto","endodoncia"],PUP:["Pulpotomía","endodoncia"],PUE:["Pulpectomía","endodoncia"],EXO:["Exodoncia","ausente"],IMP:["Implante","implante"],CSI:["Corona sobre implante","corona",0,"cer"],PF:["Puente fijo",""],PPR:["Prótesis parcial removible",""],MAN:["Mantenedor de espacio","mantenedor"],CTR:["Control de la erupción",""],PLA:["Plano de relajación",""]};
+const TR={BF:["Barniz de flúor","",1],FDP:["Fluoruro diamino de plata","",1],SEL:["Sellante","sellante",1],RES:["Restauración de resina","restauracion",1,"res"],IVI:["Restauración de ionómero","restauracion",1,"ion"],COR:["Corona","corona",0,"cer"],CAC:["Corona de acero","corona",0,"ace"],END:["Tratamiento de conducto","endodoncia"],PUP:["Pulpotomía","endodoncia"],PUE:["Pulpectomía","endodoncia"],EXO:["Exodoncia","ausente"],IMP:["Implante","implante"],CSI:["Corona sobre implante","corona",0,"cer"],PF:["Puente fijo",""],PPR:["Prótesis parcial removible",""],MAN:["Mantenedor de espacio","mantenedor"],CTR:["Control de la erupción",""],PLA:["Plano de relajación",""],INC:["Incrustación","restauracion",1,"cer"],CAR:["Carilla","restauracion",1,"cer"],PER:["Perno",""],OBS:["Observar",""],LIM:["Limpieza",""],DES:["Destartraje",""],PUL:["Pulido radicular",""],HIG:["Enseñar higiene",""],DER:["Derivar a periodoncia",""]};
 function opciones(x){const l=leche(x.p);switch(x.t){case"caries":return x.g==="ini"?["BF","SEL","FDP"]:x.g==="ext"?(l?["CAC","PUP","PUE","EXO"]:["RES","COR","END","EXO"]):l?["IVI","RES","CAC"]:["RES","IVI"];
  case"fractura":return l?["RES","CAC","EXO"]:["RES","COR","END"];case"desgaste":return["RES","PLA"];case"him":return posterior(x.p)?["BF","SEL","RES","CAC"]:["BF","RES"];case"retenida":return["EXO","CTR"];case"periapical":return l?["PUE","EXO"]:["END","EXO"];case"extraccion":return["EXO"];
  case"endodoncia":return l?["CAC"]:["COR"];case"ausente":return l?["MAN","CTR"]:P.nino?["CTR"]:["IMP","PF","PPR"];case"implante":return["CSI"]}return[]}
@@ -181,7 +176,7 @@ let P=PAC[0],momento="hoy",sel=null,cSel=[],pila=[];
 const piezas=()=>[1,2,3,4].flatMap(c=>P.arc[c]).concat(P.ex.map(x=>x.p)),fila=c=>P.arc[c].flatMap(p=>[p,...P.ex.filter(x=>x.ref===p).map(x=>x.p)]);
 const SANA={restauracion:["caries","fractura","desgaste","him"],corona:["caries","fractura","him"]};
 function vis(m=momento){let a=P.hz.filter(x=>m==="ini"?x.desde==="ini":!x.res).map(x=>({...x}));if(m==="fin")for(const i of P.pl)if(!i.hecho)a=efecto(a,i);return a}
-function efecto(a,i){if(!i.crea)return a;const s=SANA[i.crea]||[];if(i.crea==="endodoncia")a=a.map(x=>x.p===i.p&&x.t==="caries"?{...x,id:ID++,t:"restauracion",m:"res",g:"",act:"",sec:"",desde:"hoy"}:x);if(i.crea==="ausente"||i.crea==="implante")a=a.filter(x=>x.p!==i.p);
+function efecto(a,i){if(!i.crea||T[i.crea].cara&&!i.cs.length)return a;const s=SANA[i.crea]||[];if(i.crea==="endodoncia")a=a.map(x=>x.p===i.p&&x.t==="caries"?{...x,id:ID++,t:"restauracion",m:"res",g:"",act:"",sec:"",desde:"hoy"}:x);if(i.crea==="ausente"||i.crea==="implante")a=a.filter(x=>x.p!==i.p);
  if(T[i.crea].cara)a=a.map(x=>x.p===i.p&&(x.t===i.crea||s.includes(x.t))?{...x,cs:x.cs.filter(c=>!i.cs.includes(c))}:x).filter(x=>!T[x.t].cara||x.cs.length);
  else a=a.filter(x=>!(x.p===i.p&&(x.t===i.crea||s.includes(x.t))));
  a.push({id:ID++,p:i.p,t:i.crea,cs:[...i.cs],desde:"hoy",res:0,m:i.m||""});return a}
@@ -204,7 +199,7 @@ document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="p
 const icG=g=>ic("caries").replace("url(#tr)",`url(#tr${{ini:5,ext:6}[g]||""})`);
 function leyenda(){$("#ley").innerHTML=Object.keys(GR).map(g=>`<span>${icG(g)}Caries ${GR[g][0].toLowerCase()}</span>`).join("")+Object.keys(T).filter(t=>t!=="caries"&&sirve(t)).map(t=>`<span>${ic(t)}${T[t].n}</span>`).join("")+`<span>${ic("plan")}Pendiente en el plan</span>`}
 /* ---------- Odontograma 2D ---------- */
-function dibujar2(){const a=vis(),FI=[fila(1).reverse(),fila(2),fila(4).reverse(),fila(3)],N=Math.max(...FI.map(f=>f.length));$("#o2").innerHTML=FI.map((F,k)=>{const up=k<2,ox=k%2?0:(N-F.length)*44;return`<div><h3>${["Superior derecho","Superior izquierdo","Inferior derecho","Inferior izquierdo"][k]}</h3><svg viewBox="0 0 ${N*44} 92">`+F.map((p,i)=>{const e=estado(p,a),x=ox+i*44+4,y=up?34:18,s=36,k1=10,izq=q(p)===1||q(p)===4;
+function dibujar2(){const a=vis(),FI=[fila(1).reverse(),fila(2),fila(4).reverse(),fila(3)],N=Math.max(...FI.map(f=>f.length));$("#o2").innerHTML=FI.map((F,k)=>{const up=k<2,ox=k%2?0:(N-F.length)*44;return`<div><h3>${["Superior derecho","Superior izquierdo","Inferior derecho","Inferior izquierdo"][k]}</h3><svg viewBox="0 ${up?0:-15} ${N*44} 107">`+F.map((p,i)=>{const e=estado(p,a),x=ox+i*44+4,y=up?34:18,s=36,k1=10,izq=q(p)===1||q(p)===4;
  const pol={V:up?"top":"bot",L:up?"bot":"top",M:izq?"der":"izq",D:izq?"izq":"der",O:"cen"},g={top:[[0,0],[s,0],[s-k1,k1],[k1,k1]],bot:[[0,s],[s,s],[s-k1,s-k1],[k1,s-k1]],izq:[[0,0],[k1,k1],[k1,s-k1],[0,s]],der:[[s,0],[s-k1,k1],[s-k1,s-k1],[s,s]],cen:[[k1,k1],[s-k1,k1],[s-k1,s-k1],[k1,s-k1]]};
  const ry=up?y-2:y+s+2,sg=up?-1:1,mol=molar(p),nue=P.ex.some(z=>z.p===p);let o=`<g class="d${sel===p?" sel":""}" data-p="${p}" ${e.aus&&!e.imp?'opacity=".45"':""}>`;
  if(!e.imp)o+=mol?`<path class="r" d="M${x+4} ${ry}L${x+9} ${ry+sg*24}L${x+18} ${ry+sg*10}L${x+27} ${ry+sg*24}L${x+32} ${ry}z"/>`:`<path class="r" d="M${x+9} ${ry}L${x+18} ${ry+sg*27}L${x+27} ${ry}z"/>`;
@@ -220,7 +215,7 @@ function dibujar2(){const a=vis(),FI=[fila(1).reverse(),fila(2),fila(4).reverse(
  if(e.man||e.pm)o+=`<ellipse ${nx} cx="${x+18}" cy="${y+18}" rx="20" ry="11" stroke="${e.man?"#4f5d6c":"#1d4ed8"}" stroke-width="3" ${e.man?"":'stroke-dasharray="4 3"'}/>`;
  if(e.ext)o+=`<path ${nx} d="M${x+2} ${y+26}L${x+26} ${y+2}M${x+10} ${y+34}L${x+34} ${y+10}" stroke="#b42318" stroke-width="3"/>`;
  if(e.aus&&!e.imp)o+=`<path ${nx} d="M${x+2} ${y+2}l32 32m0-32-32 32" stroke="#4f5d6c" stroke-width="3"/>`;
- return o+`<text x="${x+18}" y="${up?85:12}" ${nue?'style="fill:var(--ac);font-weight:800"':""}>${p}${nue?" sale":""}</text></g>`}).join("")+"</svg></div>"}).join("")}
+ return o+`<text x="${x+18}" y="${up?85:12}" ${nue?'style="fill:var(--ac);font-weight:800"':""}>${p}${nue?" sale":""}</text>${momento==="hoy"&&window.codigo&&codigo(p)?`<text pointer-events="none" x="${x+18}" y="${up?99:-2}" style="fill:var(--azul);font-size:10.5px;font-weight:750">${codigo(p)}</text>`:""}</g>`}).join("")+"</svg></div>"}).join("")}
 $("#o2").onclick=e=>{const g=e.target.closest(".d");if(g)elegir(+g.dataset.p,e.target.dataset.c)};
 /* ---------- Panel de la pieza ---------- */
 function elegir(p,c){if(p!==sel){reg=false;sel=p;cSel=[]}else if(c)cSel=cSel.includes(c)?cSel.filter(x=>x!==c):[...cSel,c];pintar()}
@@ -247,22 +242,21 @@ $("#panel").onclick=e=>{const b=e.target.closest("button");if(!b)return;const D=
 function registrar(t,x0={}){foto();const cs=T[t].cara?[...cSel]:[];if(t==="ausente"||t==="implante"){P.hz.forEach(x=>{if(x.p===sel)x.res=1});P.pl=P.pl.filter(i=>i.hecho||i.p!==sel)}P.hz.push({id:ID++,p:sel,t:t,cs,desde:"hoy",res:0,...x0});aviso(`Registrado en ${sel}: ${nomT(t,sel).toLowerCase()} ${txC(sel,cs)}`.trim());cSel=[];reg=false;pintar()}
 function hacer(id){foto();const i=P.pl.find(x=>x.id===id),antes=P.hz.filter(x=>!x.res),tras=efecto(antes.map(x=>({...x})),i),k=new Map(tras.map(x=>[x.id,x])),nue=[];
  for(const x of antes){const y=k.get(x.id);if(!y)x.res=1;else if(y.cs.length!==x.cs.length){x.res=1;nue.push({...y,id:ID++})}k.delete(x.id)}
- P.hz.push(...nue,...k.values());i.hecho=1;const f=new Date().toLocaleDateString("es-CL");P.at.unshift([f,`${i.n} en ${i.p} ${txC(i.p,i.cs)}`.trim(),"Registrada desde el plan."]);P.pl=P.pl.filter(x=>x.hecho||x.p!==i.p||i.crea!=="ausente");aviso(i.crea?"Prestación realizada. El odontograma quedó al día.":"Prestación realizada. La caries sigue registrada.");pintar()}
+ P.hz.push(...nue,...k.values());i.hecho=1;const f=new Date().toLocaleDateString("es-CL");P.at.unshift([f,i.p?`${i.n} en ${i.p} ${txC(i.p,i.cs)}`.trim():i.n,"Registrada desde el plan."]);if(i.crea==="ausente")P.pl=P.pl.filter(x=>x.hecho||x.p!==i.p||["IMP","CSI","PF","PPR","MAN","CTR"].includes(x.k));aviso(T[i.crea]&&T[i.crea].cara&&!i.cs.length?"Realizado y anotado en la evolución. Sin cara indicada, no se dibuja en el diente.":"Realizado. Quedó anotado en la evolución.");pintar()}
 /* ---------- Plan, atenciones, archivos ---------- */
 const PRE='<span class="pill sol">Precio provisional</span>';
 function plan(){const fila=i=>`<li><div class="fila" style="padding:var(--esp) 4px">${ic(i.hecho&&i.crea||"plan")}<div class="g" style="min-width:170px"><b>${i.n}</b><span class="s">Pieza ${i.p}${i.cs.length?", "+i.cs.map(c=>rotC(i.p,c)[1].toLowerCase()).join(" y "):""}</span></div>${PRE}${i.hecho?'<span class="pill">Realizada</span>':`<button class="b" data-h="${i.id}">Marcar realizada</button>`}</div></li>`,pe=P.pl.filter(i=>!i.hecho),he=P.pl.filter(i=>i.hecho);
  $("#p-plan").innerHTML=`<div class="t"><div class="fila entre"><h2>Plan de tratamiento</h2><span class="s">${he.length} de ${P.pl.length} realizadas</span></div>${P.pl.length?`<div style="height:9px;border-radius:9px;background:var(--tenue);margin-top:12px;overflow:hidden"><div style="height:100%;width:${he.length/P.pl.length*100}%;background:var(--ac);border-radius:9px;transition:width var(--mov)"></div></div>`:""}<ul class="lista">${pe.concat(he).map(fila).join("")||'<li><p class="s" style="padding:14px 0">El plan no tiene prestaciones. Agréguelas desde un hallazgo del odontograma.</p></li>'}</ul></div><div class="t fila entre"><div><h3>Total del presupuesto</h3><p class="s">Se calculará cuando la consulta defina sus valores.</p></div>${PRE}</div>`;
  $$("#p-plan [data-h]").forEach(b=>b.onclick=()=>hacer(+b.dataset.h));
  $("#p-ate").innerHTML=`<div class="t"><h2>Atenciones</h2><ul class="lista">${P.at.map(x=>`<li style="padding:var(--esp) 4px"><div class="fila entre"><b>${x[1]}</b><span class="s">${x[0]}</span></div><p class="s">${x[2]}</p></li>`).join("")}</ul></div>`}
-function archivos(fs){for(const f of fs){const g=document.createElement("figure");if(/^image\/(png|jpeg)$/.test(f.type)){const m=new Image;m.alt=f.name;m.src=URL.createObjectURL(f);g.append(m)}else{const x=document.createElement("div");x.className="doc";x.textContent="PDF";g.append(x)}const c=document.createElement("figcaption");c.textContent=f.name;g.append(c);$("#archs").prepend(g)}}
+function archivos(fs){P.fs=P.fs||[];for(const f of fs)P.fs.unshift({n:f.name,u:URL.createObjectURL(f),im:/^image\/(png|jpeg)$/.test(f.type),f:new Date().toLocaleDateString("es-CL")});verArchivos()}
 $("#arch").onchange=e=>archivos(e.target.files);const dr=$("#drop");dr.ondragover=e=>{e.preventDefault();dr.classList.add("on")};dr.ondragleave=()=>dr.classList.remove("on");dr.ondrop=e=>{e.preventDefault();dr.classList.remove("on");archivos([...e.dataTransfer.files].filter(f=>/^(image\/(png|jpeg)|application\/pdf)$/.test(f.type)))};
 /* ---------- Navegación ---------- */
-const VI=["inicio","adultos","ninos","ficha"];
-function ruta(){let v=location.hash.slice(1);if(!VI.includes(v))v="inicio";VI.forEach(x=>$("#v-"+x).classList.toggle("ve",x===v));$$("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);window.pintar3&&v==="ficha"&&pintar3()}
+const VI=["agenda","adultos","ninos","ficha"];
+function ruta(){let v=location.hash.slice(1);if(!VI.includes(v))v="agenda";VI.forEach(x=>$("#v-"+x).classList.toggle("ve",x===v));$$("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);window.pintar3&&v==="ficha"&&pintar3()}
 addEventListener("hashchange",ruta);
-function abrir(i){if(P!==PAC[i]){P=PAC[i];sel=null;cSel=[];$("#archs").innerHTML=""}momento="hoy";pintar();location.hash="ficha"}
+function abrir(i){if(P!==PAC[i]){P=PAC[i];sel=null;cSel=[];window.verArchivos&&verArchivos()}tab="odo";momento="hoy";pintar();location.hash="ficha"}
 const ini=n=>n.split(" ").slice(0,2).map(x=>x[0]).join(""),fP=(x,e="")=>`<li><button class="f" data-i="${PAC.indexOf(x)}">${e||`<span class="av">${ini(x.n)}</span>`}<span class="g"><b>${x.n}</b><span class="s">${x.e}${!e&&x.caso?" · "+x.caso:""}</span></span><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></li>`;
-$("#citas").innerHTML=[["09:30",0,"Resina en 16"],["10:15",4,"Extracción de 81 y 71"],["11:00",5,"Control del recambio"],["12:30",2,"Evaluación de encías"],["15:00",6,"Pulpotomía en 75"]].map(([t,i,m])=>`<li><button class="f" data-i="${i}"><span class="hora">${t}</span><span class="g"><b>${PAC[i].n}</b><span class="s">${PAC[i].e}</span></span><span class="mot">${m}</span><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></li>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){abrir(+b.dataset.i);if(b.dataset.v){tab="odo";modo="3";pintar();window.verCaso&&verCaso(b.dataset.v)}}});
 const GUIA={A:[["Caries y desgaste",[["Caries inicial","Barniz de flúor, sellante, control"],["Caries moderada","Resina, ionómero o incrustación"],["Caries extensa","Restauración amplia, corona, tratamiento de conducto o exodoncia"],["Caries secundaria, junto a una restauración","Reparar o cambiar la restauración"],["Caries de raíz","Flúor, ionómero, control"],["Fractura","Resina, corona o tratamiento de conducto"],["Desgaste: abrasión, erosión, atrición","Controlar la causa, resina, plano de relajación"],["Sensibilidad","Desensibilizante, flúor"]]],
 ["Nervio y raíz",[["Pulpitis reversible","Retirar la caries, proteger el nervio y restaurar"],["Pulpitis irreversible","Tratamiento de conducto o exodoncia"],["Necrosis o lesión periapical","Tratamiento de conducto, retratamiento, cirugía apical o exodoncia"],["Absceso","Drenaje y tratamiento de la causa"]]],
@@ -278,16 +272,15 @@ const sinT=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 for(const[k,id,ti,su]of[["A","adultos","Adultos","Dientes definitivos."],["N","ninos","Niños","Dientes de leche, y el recambio con los definitivos."]]){const L=PAC.filter(x=>!!x.nino===(k==="N"));
  $("#v-"+id).innerHTML=`<div><h1>${ti}</h1><p class="s">${su}</p></div>${k==="N"?`<div class="caso"><div><h2>El definitivo sale y el de leche no se cae</h2><p>Dos incisivos definitivos salen por dentro de los de leche.</p></div><button class="b p" data-i="4" data-v="inf">Ver el caso en 3D</button></div>`:""}<div class="t"><h2>Pacientes</h2><ul class="lista">${L.map(x=>fP(x)).join("")}</ul></div><div class="fila entre" style="margin-top:8px"><div><h2>Diagnósticos y tratamientos</h2><p class="s">Opciones frecuentes. La decisión es del profesional. Lista por validar con un odontólogo.</p></div><label class="busca" style="flex:1 1 260px;max-width:380px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="g${k}" placeholder="Buscar" aria-label="Buscar diagnóstico o tratamiento"></label></div><div class="gu" id="l${k}"></div>`;
  const pi=()=>{const v=sinT($("#g"+k).value.trim());$("#l"+k).innerHTML=GUIA[k].map(([g,f])=>{const m=f.filter(x=>sinT(x.join(" ")+g).includes(v));return m.length?`<details ${v?"open":""}><summary>${g}<span>${m.length}</span></summary><dl>${m.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></details>`:""}).join("")||'<p class="s">Sin coincidencias. Pruebe con otra palabra.</p>'};$("#g"+k).oninput=pi;pi()}
-const nor=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();$("#q").oninput=e=>{const v=nor(e.target.value.trim());const r=v?PAC.filter(x=>nor(x.n).includes(v)):[];$("#res").innerHTML=!v?"":r.map(x=>fP(x)).join("")||'<li><p class="s" style="padding:10px 0">Sin coincidencias. Pruebe con otro nombre.</p></li>'};
-$("#hoy").textContent=new Date().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})+"";
-const TAB=[["odo","Odontograma"],["enc","Encías"],["plan","Plan y presupuesto"],["ate","Atenciones"],["arch","Archivos"]];let tab="odo";$("#tabs").innerHTML=TAB.map(t=>`<button data-b="${t[0]}">${t[1]}</button>`).join("");
+const nor=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const TAB=[["odo","Odontograma"],["ate","Evolución"],["plan","Plan y presupuesto"],["arch","Archivos"],["enc","Encías"]];let tab="odo";$("#tabs").innerHTML=TAB.map(t=>`<button data-b="${t[0]}">${t[1]}</button>`).join("");
 $("#tabs").onclick=e=>{if(e.target.dataset.b){tab=e.target.dataset.b;pintar()}};let modo="3";$("#modo").onclick=e=>{if(e.target.dataset.m){modo=e.target.dataset.m;pintar()}};$("#mom").onclick=e=>{if(e.target.dataset.t){momento=e.target.dataset.t;pintar()}};
 $("#deshacer").onclick=()=>{const u=pila.pop();if(u){[u[0].hz,u[0].pl,u[0].at]=JSON.parse(u[1]);P=u[0];pintar();aviso("Último cambio deshecho")}};
 let tA;function aviso(t){$("#av").textContent=t;$("#av").classList.add("on");clearTimeout(tA);tA=setTimeout(()=>$("#av").classList.remove("on"),2600)}
 const pr=(s,k,v)=>$$(s+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[k]===v));
-function pintar(){if(window.sin3D)modo="2";if(P.nino&&tab==="enc")tab="odo";$("[data-b=enc]").hidden=!!P.nino;$("#fn").textContent=P.n;$("#fd").textContent=P.e+" · Ficha "+(PAC.indexOf(P)+1);$("#fa").innerHTML=P.al?`<div class="alerta"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4M12 16.500v.1"/></svg>${P.al}</div>`:'<span class="s">Sin alertas registradas</span>';
+function pintar(){if(window.sin3D)modo="2";$("#fn").textContent=P.n;$("#fd").textContent=P.e+" · Ficha "+(PAC.indexOf(P)+1);$("#fa").innerHTML=P.al?`<div class="alerta"><svg class="i" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4M12 16.500v.1"/></svg>${P.al}</div>`:'<span class="s">Sin alertas registradas</span>';
  TAB.forEach(t=>$("#p-"+t[0]).hidden=t[0]!==tab);pr("#tabs","b",tab);pr("#modo","m",modo);pr("#mom","t",momento);$("#caja3").hidden=modo!=="3";$("#caja2").hidden=modo!=="2";$("#deshacer").disabled=!pila.length;
- if(window.encias&&tab==="enc")encias();if(window.radios&&tab==="arch")radios();leyenda();$("#mom").hidden=tab!=="odo";panel();plan();dibujar2();window.pintar3&&pintar3()}
+ if(window.verEncias&&tab==="enc")verEncias();if(window.evolucion&&tab==="ate")evolucion();if(window.radios&&tab==="arch")radios();leyenda();$("#mom").hidden=tab!=="odo";panel();plan();dibujar2();window.pintar3&&pintar3()}
 /* ---------- Personalizar ---------- */
 let G={acento:"agua",tema:"claro",densidad:"comoda",mov:"si",cal:"",nom:"Consulta DEMO"};try{Object.assign(G,JSON.parse(localStorage.getItem("demo-dental")||"{}"))}catch{}
 function gusto(){for(const k of["acento","tema","densidad","mov"]){document.documentElement.dataset[k]=G[k];$$(`[data-k=${k}] button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===G[k]))}$$("[data-consulta]").forEach(x=>x.textContent=G.nom||"Consulta DEMO");window.calidad3&&calidad3();try{localStorage.setItem("demo-dental",JSON.stringify(G))}catch{}}
@@ -295,8 +288,9 @@ $("#nomc").value=G.nom;$("#nomc").oninput=e=>{G.nom=e.target.value.trim();gusto(
 $("#abrirP").onclick=()=>{$("#per").hidden=false;$("#cerrarP").focus()};const cP=()=>{$("#per").hidden=true;$("#abrirP").focus()};$("#cerrarP").onclick=cP;$("#per").onkeydown=e=>{if(e.key==="Escape")cP()};
 gusto();ruta();pintar();
 </script>
-<script src="dientes.js?v=6"></script>
-<script src="boca3d.js?v=6"></script>
-<script src="mas.js?v=6"></script>
+<script src="dientes.js?v=7"></script>
+<script src="boca3d.js?v=7"></script>
+<script src="mas.js?v=7"></script>
+<script src="cliente.js?v=7"></script>
 </body>
 </html>
